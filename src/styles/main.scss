@@ -298,22 +298,17 @@ footer[id] {
   line-height: 1;
   color: var(--color-ink);
   opacity: 0.12;
-  text-shadow: 0 0 0 transparent;
-  animation: lightOn 1.1s $ease 0.15s forwards;
+  text-shadow: 0 0 18px var(--accent-glow);
+  animation: lightOn 0.55s $ease 0.05s forwards;
+  will-change: opacity;
 }
 
 @keyframes lightOn {
   0% {
     opacity: 0.12;
-    text-shadow: 0 0 0 transparent;
-  }
-  60% {
-    opacity: 1;
-    text-shadow: 0 0 28px var(--accent-glow), 0 0 6px var(--accent-glow);
   }
   100% {
     opacity: 1;
-    text-shadow: 0 0 18px var(--accent-glow);
   }
 }
 
@@ -394,12 +389,9 @@ footer[id] {
     transition: none;
   }
 
-  .loader__sheet,
-  .loader__row,
-  .loader__stamp {
+  .loader__name {
     animation: none;
     opacity: 1;
-    transform: none;
   }
 
   .wm-shine-layer {

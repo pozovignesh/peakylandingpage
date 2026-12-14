@@ -6,7 +6,7 @@ export default function Loader() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const hold = reduce ? 250 : 1700
+    const hold = reduce ? 120 : 800
 
     document.body.style.overflow = 'hidden'
 
