@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { posts } from '../../data/content'
 
@@ -37,7 +38,7 @@ export default function Blog() {
                 your store over without a day of downtime.
               </p>
               <span className="mt-5 inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 text-[0.82rem] font-medium text-ink/70 transition-colors group-hover:border-rust group-hover:text-rust">
-                Read the note <span className="text-[0.7rem]">→</span>
+                Read the note <ArrowRight size={13} aria-hidden="true" />
               </span>
             </a>
           </Reveal>

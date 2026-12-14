@@ -52,7 +52,6 @@ export default function DashboardMock() {
           <div className="flex items-center gap-2">
             <span className="tag !text-[0.5rem] !border-ink/25 !text-ink/60">Hold 2</span>
             <span className="tag !text-[0.55rem]">
-              <span className="dot bg-rust" />
               Live
             </span>
             <span className="h-6 w-6 rounded-[2px] border border-ink/15 bg-paper" />

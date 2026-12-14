@@ -54,6 +54,23 @@ html {
   scroll-behavior: smooth;
 }
 
+// Clickable elements get a hand cursor. Tailwind v4 resets buttons to
+// the default cursor, so set it here for every interactive element.
+a[href],
+button:not(:disabled),
+[role="button"],
+summary,
+select:not(:disabled),
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+button:disabled,
+.btn:disabled {
+  cursor: not-allowed;
+}
+
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
@@ -94,9 +111,9 @@ footer[id] {
 // Layout shell used by every section.
 .shell {
   width: 100%;
-  max-width: 76rem;
+  max-width: 88rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 
   @media (min-width: 640px) {
     padding-inline: 2rem;
@@ -222,14 +239,6 @@ footer[id] {
   }
 }
 
-// Small colour dot.
-.dot {
-  display: inline-block;
-  height: 0.4rem;
-  width: 0.4rem;
-  border-radius: 999px;
-}
-
 // Scroll reveal — added by <Reveal /> when the block enters the viewport.
 .reveal {
   opacity: 0;
@@ -331,7 +340,8 @@ footer[id] {
 // always fills the screen edge to edge on phone, tablet and desktop.
 .footer-wordmark {
   display: block;
-  width: 100%;
+  width: 90%;
+  margin-inline: auto;
   height: auto;
   overflow: visible;
 

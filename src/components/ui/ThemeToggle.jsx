@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = '' }) {
       onClick={() => setTheme(next)}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className={`grid h-9 w-9 place-items-center rounded-[3px] border border-ink/25 text-ink/70 transition-colors duration-300 hover:border-rust hover:text-rust ${className}`}
+      className={`grid h-9 w-9 cursor-pointer place-items-center rounded-[3px] border border-ink/25 text-ink/70 transition-colors duration-300 hover:border-rust hover:text-rust ${className}`}
     >
       {theme === 'dark' ? (
         // sun — shown in dark mode, switches to light

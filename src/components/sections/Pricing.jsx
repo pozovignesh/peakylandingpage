@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import Button from '../ui/Button'
 import Reveal from '../ui/Reveal'
 import { pricingPlans, pricingNotes } from '../../data/content'
@@ -26,9 +27,8 @@ export default function Pricing() {
               {pricingNotes.map((note) => (
                 <li
                   key={note}
-                  className="flex items-center gap-2.5 border-b border-ink/10 py-2.5 text-[0.8rem] text-ink/55"
+                  className="flex items-center border-b border-ink/10 py-2.5 text-[0.8rem] text-ink/55"
                 >
-                  <span className="dot bg-rust" />
                   {note}
                 </li>
               ))}
@@ -67,9 +67,9 @@ export default function Pricing() {
                         {plan.features.map((feature) => (
                           <li
                             key={feature}
-                            className="flex items-baseline gap-2 text-[0.83rem] text-ink/70"
+                            className="flex items-center gap-2 text-[0.83rem] text-ink/70"
                           >
-                            <span className="text-[0.7rem] text-rust">—</span>
+                            <Check size={13} strokeWidth={3} className="shrink-0 text-rust" aria-hidden="true" />
                             {feature}
                           </li>
                         ))}

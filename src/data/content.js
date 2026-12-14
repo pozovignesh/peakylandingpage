@@ -5,7 +5,7 @@ export const navLinks = [
   { label: 'Solutions', href: '#solutions' },
   { label: 'Customers', href: '#customers' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Contact Us', href: '/contact' },
 ]
 
 export const platforms = [

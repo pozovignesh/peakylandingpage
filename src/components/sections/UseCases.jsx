@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
 import Button from '../ui/Button'
 import Reveal from '../ui/Reveal'
@@ -55,9 +56,9 @@ export default function UseCases() {
                     {item.points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-baseline gap-3 text-[0.86rem] text-ink/70"
+                        className="flex items-center gap-2.5 text-[0.86rem] text-ink/70"
                       >
-                        <span className="text-[0.7rem] text-rust">—</span>
+                        <Check size={13} strokeWidth={3} className="shrink-0 text-rust" aria-hidden="true" />
                         {point}
                       </li>
                     ))}

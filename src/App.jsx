@@ -12,15 +12,16 @@ import UseCases from './components/sections/UseCases'
 import Results from './components/sections/Results'
 import Blog from './components/sections/Blog'
 import CtaBanner from './components/sections/CtaBanner'
-import Contact from './components/sections/Contact'
 import PricingPage from './pages/PricingPage'
+import LoginPage from './pages/LoginPage'
+import ContactPage from './pages/ContactPage'
 
 function normalizePath(p) {
   const clean = (p || '/').replace(/\/+$/, '')
   return clean === '' ? '/' : clean
 }
 
-const HOME_SECTIONS = new Set(['top', 'product', 'solutions', 'customers', 'pricing', 'contact', 'demo'])
+const HOME_SECTIONS = new Set(['top', 'product', 'solutions', 'customers', 'pricing', 'demo'])
 
 export default function App() {
   const [path, setPath] = useState(() => normalizePath(window.location.pathname))
@@ -142,6 +143,8 @@ export default function App() {
   }, [path])
 
   const isPricing = path === '/pricing'
+  const isLogin = path === '/login'
+  const isContact = path === '/contact'
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -155,6 +158,10 @@ export default function App() {
       <Navbar />
       {isPricing ? (
         <PricingPage />
+      ) : isLogin ? (
+        <LoginPage />
+      ) : isContact ? (
+        <ContactPage />
       ) : (
         <main id="main" className="main-content">
           <Hero />
@@ -166,7 +173,6 @@ export default function App() {
           <UseCases />
           <Results />
           <Blog />
-          <Contact />
           <CtaBanner />
         </main>
       )}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowRight, Check } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
 import DashboardMock from '../ui/DashboardMock'
 import Button from '../ui/Button'
@@ -32,7 +33,7 @@ export default function ProductShowcase() {
                   type="button"
                   onClick={() => setActive(item.id)}
                   aria-pressed={isActive}
-                  className={`flex w-full items-baseline gap-3 border-b border-ink/15 py-3 text-left transition-colors duration-300 ${
+                  className={`flex w-full cursor-pointer items-baseline gap-3 border-b border-ink/15 py-3 text-left transition-colors duration-300 ${
                     isActive ? 'text-ink' : 'text-ink/45 hover:text-ink/80'
                   }`}
                 >
@@ -44,13 +45,13 @@ export default function ProductShowcase() {
                     0{i + 1}
                   </span>
                   <span className="flex-1 text-[0.9rem] font-medium">{item.label}</span>
-                  <span
-                    className={`text-[0.8rem] transition-transform duration-300 ${
+                    <ArrowRight
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-300 ${
                       isActive ? 'translate-x-0 text-rust' : '-translate-x-1 text-ink/25'
                     }`}
-                  >
-                    →
-                  </span>
+                  />
                 </button>
               )
             })}
@@ -58,14 +59,7 @@ export default function ProductShowcase() {
 
           {/* Detail */}
           <Reveal key={tab.id} className="animate-fade-up">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink/15 pb-3">
-              <p className="label !text-rust">{tab.label}</p>
-              <p className="label num !text-[0.58rem]">
-                {tab.metric} · {tab.metricLabel}
-              </p>
-            </div>
-
-            <h3 className="mt-5 max-w-xl text-[1.6rem] leading-[1.12] text-ink sm:text-[2.05rem]">
+            <h3 className="max-w-xl text-[1.6rem] leading-[1.12] text-ink sm:text-[2.05rem]">
               {tab.title}
             </h3>
             <p className="mt-3 max-w-lg text-[0.92rem] leading-relaxed text-ink/60">{tab.body}</p>
@@ -73,7 +67,7 @@ export default function ProductShowcase() {
             <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {tab.points.map((point) => (
                 <li key={point} className="flex items-baseline gap-2.5 text-[0.86rem] text-ink/70">
-                  <span className="mt-0.5 text-[0.7rem] text-rust">+</span>
+                  <Check size={13} strokeWidth={3} className="mt-0.5 shrink-0 text-rust" aria-hidden="true" />
                   {point}
                 </li>
               ))}

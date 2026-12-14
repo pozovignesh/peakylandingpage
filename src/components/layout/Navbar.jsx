@@ -39,7 +39,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-4 lg:flex">
           <ThemeToggle />
           <a
-            href="#login"
+            href="/login"
             className="text-[0.82rem] font-medium text-ink/65 transition-colors hover:text-ink"
           >
             Log in
@@ -57,7 +57,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={open}
-            className="grid h-9 w-9 place-items-center rounded-[3px] border border-ink/25"
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-[3px] border border-ink/25"
           >
             <span className="relative block h-3 w-4">
               <span
@@ -98,7 +98,7 @@ export default function Navbar() {
             </a>
           ))}
           <div className="mt-4 flex flex-col gap-2">
-            <Button href="#login" variant="ghost">
+            <Button href="/login" variant="ghost" onClick={() => setOpen(false)}>
               Log in
             </Button>
             <Button href="/pricing" variant="primary">

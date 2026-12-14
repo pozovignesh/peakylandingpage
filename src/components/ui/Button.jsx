@@ -14,7 +14,7 @@ export default function Button({
   ...rest
 }) {
   return (
-    <Tag className={`${styles[variant]} ${className}`} {...rest}>
+    <Tag className={`${styles[variant]} cursor-pointer ${className}`} {...rest}>
       {children}
     </Tag>
   )

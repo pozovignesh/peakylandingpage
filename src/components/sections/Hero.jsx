@@ -15,8 +15,7 @@ export default function Hero() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-16">
           {/* Copy */}
           <div className="animate-fade-up">
-            <span className="label inline-flex items-center gap-2">
-              <span className="dot bg-rust" />
+            <span className="label inline-flex items-center">
               Billing software · India
             </span>
 
@@ -45,8 +44,7 @@ export default function Hero() {
 
             <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5">
               {platforms.map((item) => (
-                <li key={item.name} className="flex items-center gap-2 text-[0.72rem] text-ink/55">
-                  <span className="dot bg-rust/70" />
+                <li key={item.name} className="flex items-center text-[0.72rem] text-ink/55">
                   {item.name}
                 </li>
               ))}
@@ -86,8 +84,7 @@ export default function Hero() {
               </div>
 
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink/12 pt-3">
-                <span className="tag !border-rust/40 !text-rust">
-                  <span className="dot bg-rust" />
+                <span className="tag">
                   Paid on UPI
                 </span>
                 <span className="num text-[0.66rem] text-ink/40">3.1s to bill</span>
@@ -97,45 +94,6 @@ export default function Hero() {
               Every bill goes out with a GST number, a UPI QR and a WhatsApp copy.
             </p>
           </div>
-        </div>
-
-        {/* Counter screen — shown like a real shop screen, not a browser tab */}
-        <div className="animate-fade-up delay-2 mt-12 sm:mt-14">
-          <div className="relative mx-auto max-w-[64rem] -rotate-[0.4deg]">
-            <div className="window shadow-[0_30px_80px_-40px_rgba(0,0,0,.7)]">
-              <div className="flex items-center justify-between border-b border-ink/12 px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <span className="dot bg-rust animate-pulse" />
-                  <span className="num text-[0.66rem] font-semibold tracking-[0.14em] text-ink/55">
-                    LIVE · COUNTER 2
-                  </span>
-                </div>
-                <span className="num text-[0.66rem] text-ink/35">Kaapi Kadaai · 6:42 pm</span>
-              </div>
-              <DashboardMock />
-            </div>
-
-            {/* Hand-written note pinned to the corner */}
-            <div className="absolute -top-5 -left-3 hidden w-44 rotate-[-6deg] border border-ink/15 bg-paper-2 px-3.5 py-3 shadow-[0_12px_30px_-18px_rgba(0,0,0,.6)] sm:block lg:-left-6">
-              <p className="num text-[0.62rem] leading-relaxed text-ink/70">
-                “This is the screen my cashier sees. Nothing else.”
-              </p>
-              <p className="num mt-2 text-[0.58rem] text-ink/40">— Meena, owner</p>
-            </div>
-
-            {/* A receipt that does not sit on the grid */}
-            <div className="absolute -bottom-6 right-3 hidden w-40 rotate-[3deg] rounded-[4px] border border-ink/20 bg-paper-2 px-3.5 py-3 shadow-[0_18px_50px_-24px_rgba(0,0,0,.8)] sm:block lg:right-6">
-              <p className="label !text-[0.52rem]">Today's collection</p>
-              <p className="num font-display text-[1.3rem] leading-none text-ink mt-1.5">
-                ₹1,84,250
-              </p>
-              <p className="num mt-1 text-[0.66rem] font-semibold text-rust">+18% vs last week</p>
-            </div>
-          </div>
-
-          <p className="mt-10 text-[0.7rem] text-ink/40">
-            A real counter screen — today's sales, stock and payments in one view.
-          </p>
         </div>
 
         {/* Three quick notes */}
@@ -150,6 +108,54 @@ export default function Hero() {
             </div>
           ))}
         </div>
+
+        {/* Counter screen — straight panel with notes in a strip below */}
+        <div className="animate-fade-up delay-2 mt-12 sm:mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="counter-head">
+              <p className="label">Counter screen</p>
+              <p className="mt-1.5 font-display text-[1.15rem] leading-tight text-ink">
+                Today's sales, stock and payments in one view.
+              </p>
+            </div>
+            <p className="num text-[0.7rem] text-ink/40">Kaapi Kadaai · Counter 2 · 6:42 pm</p>
+          </div>
+
+          <div className="window mt-4 shadow-[0_30px_80px_-40px_rgba(0,0,0,.7)]">
+            <div className="flex items-center justify-between border-b border-ink/12 px-4 py-2.5">
+              <div>
+                <span className="num text-[0.66rem] font-semibold tracking-[0.14em] text-ink/55">
+                  LIVE · COUNTER 2
+                </span>
+              </div>
+              <span className="num hidden text-[0.66rem] text-ink/35 sm:block">
+                47 bills today · UPI synced
+              </span>
+            </div>
+            <DashboardMock />
+            <div className="grid gap-px border-t border-ink/12 bg-ink/10 sm:grid-cols-3">
+              <div className="counter-note bg-paper-2 px-4 py-3">
+                <p className="num text-[0.72rem] leading-relaxed text-ink/70">
+                  “This is the screen my cashier sees. Nothing else.”
+                </p>
+                <p className="num mt-1.5 text-[0.62rem] text-ink/40">— Meena, owner</p>
+              </div>
+              <div className="counter-note bg-paper-2 px-4 py-3">
+                <p className="label !text-[0.52rem]">Today's collection</p>
+                <p className="num font-display mt-1.5 text-[1.3rem] leading-none text-ink">
+                  ₹1,84,250
+                </p>
+                <p className="num mt-1 text-[0.66rem] font-semibold text-rust">+18% vs last week</p>
+              </div>
+              <div className="counter-note bg-paper-2 px-4 py-3">
+                <p className="label !text-[0.52rem]">Bills in the last hour</p>
+                <p className="num font-display mt-1.5 text-[1.3rem] leading-none text-ink">12</p>
+                <p className="num mt-1 text-[0.66rem] text-ink/45">Avg. 3.1s per bill</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   )

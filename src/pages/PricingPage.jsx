@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Check, Flame } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Reveal from '../components/ui/Reveal'
 import { pricingPlans, pricingNotes } from '../data/content'
@@ -33,7 +34,7 @@ export default function PricingPage() {
             <button
               type="button"
               onClick={() => setYearly(false)}
-              className={`rounded-full px-5 py-2 text-[0.85rem] font-medium transition-colors ${
+              className={`cursor-pointer rounded-full px-5 py-2 text-[0.85rem] font-medium transition-colors ${
                 !yearly ? 'bg-ink text-paper' : 'text-ink/60 hover:text-ink'
               }`}
             >
@@ -42,7 +43,7 @@ export default function PricingPage() {
             <button
               type="button"
               onClick={() => setYearly(true)}
-              className={`rounded-full px-5 py-2 text-[0.85rem] font-medium transition-colors ${
+              className={`cursor-pointer rounded-full px-5 py-2 text-[0.85rem] font-medium transition-colors ${
                 yearly ? 'bg-ink text-paper' : 'text-ink/60 hover:text-ink'
               }`}
             >
@@ -70,7 +71,7 @@ export default function PricingPage() {
                 >
                   {featured ? (
                     <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full border border-rust/40 bg-rust/10 px-3 py-1 text-[0.7rem] font-medium text-rust">
-                      🔥 Most popular
+                      <Flame size={12} aria-hidden="true" /> Most popular
                     </span>
                   ) : null}
 
@@ -106,8 +107,8 @@ export default function PricingPage() {
                         key={feature}
                         className="flex items-start gap-2.5 text-[0.85rem] text-ink/75"
                       >
-                        <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-rust/15 text-[0.6rem] text-rust">
-                          ✓
+                        <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-rust/15 text-rust">
+                          <Check size={11} strokeWidth={3} aria-hidden="true" />
                         </span>
                         {feature}
                       </li>
@@ -122,9 +123,8 @@ export default function PricingPage() {
             {pricingNotes.map((note) => (
               <li
                 key={note}
-                className="flex items-center gap-2 text-[0.8rem] text-ink/55"
+                className="flex items-center text-[0.8rem] text-ink/55"
               >
-                <span className="dot bg-rust" />
                 {note}
               </li>
             ))}
