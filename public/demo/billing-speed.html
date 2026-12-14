@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PeakyBiller — billing speed demo</title>
+    <style>
+      :root {
+        --green: #00e06e;
+        --panel: #0b0b0b;
+        --line: rgba(255, 255, 255, 0.13);
+        --mute: rgba(255, 255, 255, 0.5);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background: #000;
+        color: #fff;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        overflow: hidden;
+      }
+
+      .stage {
+        height: 100vh;
+        padding: 14px 14px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 9px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 21px;
+        height: 21px;
+        border-radius: 3px;
+        background: var(--green);
+        color: #000;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .brand .dim {
+        color: var(--mute);
+        font-weight: 400;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .live {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 8px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+        white-space: nowrap;
+      }
+
+      .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 99px;
+        background: var(--green);
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.2;
+        }
+      }
+
+      .label {
+        font-size: 7.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+        white-space: nowrap;
+      }
+
+      .bill {
+        flex: 1;
+        min-height: 0;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--panel);
+        padding: 11px 12px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .bill-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+      }
+
+      .timer {
+        font-size: 17px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--green);
+      }
+
+      .items {
+        list-style: none;
+        flex: 1;
+        padding-top: 3px;
+      }
+
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5.5px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        font-size: 11.5px;
+        animation: rowIn 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      .row .name {
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .row .amt {
+        font-variant-numeric: tabular-nums;
+      }
+
+      @keyframes rowIn {
+        from {
+          opacity: 0;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 9px;
+      }
+
+      .total b {
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pay {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 8px;
+        min-height: 22px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .pay.on {
+        opacity: 1;
+      }
+
+      .tag {
+        border: 1px solid rgba(0, 224, 110, 0.5);
+        color: var(--green);
+        border-radius: 3px;
+        padding: 4px 6px;
+        font-size: 7.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .sent {
+        font-size: 9px;
+        color: var(--mute);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-align: right;
+      }
+
+      .sent.on {
+        opacity: 1;
+      }
+
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--panel);
+        padding: 9px 11px;
+      }
+
+      .stat.main {
+        border-color: rgba(0, 224, 110, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .stat.main.done {
+        border-color: rgba(0, 224, 110, 0.7);
+        box-shadow: 0 0 40px -16px rgba(0, 224, 110, 0.7);
+      }
+
+      .main .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .big {
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.35);
+        transition: color 0.35s ease;
+      }
+
+      .big.done {
+        color: var(--green);
+      }
+
+      .sub {
+        font-size: 9px;
+        color: var(--mute);
+      }
+
+      .small-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .value {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+        margin-top: 4px;
+      }
+
+      .value.tick {
+        animation: tick 0.35s ease;
+      }
+
+      @keyframes tick {
+        from {
+          color: var(--green);
+          transform: translateY(-2px);
+        }
+        to {
+          color: #fff;
+          transform: none;
+        }
+      }
+
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+        font-size: 9px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .foot .hint {
+        font-size: 7.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.32);
+        white-space: nowrap;
+      }
+
+      .final {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        justify-content: center;
+        height: 100%;
+      }
+
+      .final .big-num {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      .final .note {
+        font-size: 10.5px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="top">
+        <div class="brand">
+          <span class="mark">P</span>
+          <span>PeakyBiller</span>
+          <span class="dim">/ Counter 2</span>
+        </div>
+        <div class="live"><span class="dot"></span> Live</div>
+      </div>
+
+      <div class="bill">
+        <div class="bill-head">
+          <span class="label">New bill · #2419</span>
+          <span class="timer" id="timer">0.0s</span>
+        </div>
+        <ul class="items" id="items"></ul>
+        <div class="total">
+          <span class="label">Total incl. GST</span>
+          <b id="total">₹0.00</b>
+        </div>
+        <div class="pay" id="pay">
+          <span class="tag">Paid on UPI</span>
+          <span class="sent" id="sent">Invoice on WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="stat main" id="mainStat">
+        <div class="wrap">
+          <span class="label">This bill took</span>
+          <span class="sub" id="sub">Scanning items…</span>
+        </div>
+        <div class="big" id="big">0.0s</div>
+      </div>
+
+      <div class="small-cards">
+        <div class="stat">
+          <span class="label">Bills today</span>
+          <div class="value" id="count">308</div>
+        </div>
+        <div class="stat">
+          <span class="label">Collected</span>
+          <div class="value" id="collected">₹1,79,480</div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span id="foot">Scan → items → UPI → invoice</span>
+        <span class="hint">One take</span>
+      </div>
+    </div>
+
+    <script>
+      const items = [
+        { name: 'Filter coffee × 2', amount: 160 },
+        { name: 'Masala dosa × 3', amount: 360 },
+        { name: 'Takeaway box', amount: 30 },
+        { name: 'Cardamom tea × 1', amount: 40 },
+      ]
+
+      const itemsEl = document.getElementById('items')
+      const totalEl = document.getElementById('total')
+      const timerEl = document.getElementById('timer')
+      const bigEl = document.getElementById('big')
+      const subEl = document.getElementById('sub')
+      const mainStat = document.getElementById('mainStat')
+      const payEl = document.getElementById('pay')
+      const sentEl = document.getElementById('sent')
+      const countEl = document.getElementById('count')
+      const collectedEl = document.getElementById('collected')
+      const footEl = document.getElementById('foot')
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+      const money = (n) => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2 })
+      const inr = (n) => '₹' + n.toLocaleString('en-IN')
+
+      let raf = 0
+      let startAt = 0
+
+      function startTimer() {
+        startAt = performance.now()
+        const tick = (now) => {
+          const secs = Math.min((now - startAt) / 1000, 3.1)
+          timerEl.textContent = secs.toFixed(1) + 's'
+          bigEl.textContent = secs.toFixed(1) + 's'
+          if (secs < 3.1) raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+      }
+
+      function stopTimer() {
+        cancelAnimationFrame(raf)
+        timerEl.textContent = '3.1s'
+        bigEl.textContent = '3.1s'
+      }
+
+      let sum = 0
+      let bills = 308
+      let collected = 179480
+
+      function addItem(item, animate = true) {
+        const li = document.createElement('li')
+        li.className = 'row'
+        if (!animate) li.style.animation = 'none'
+        li.innerHTML = `<span class="name">${item.name}</span><span class="amt">${money(item.amount)}</span>`
+        itemsEl.appendChild(li)
+        sum += item.amount
+        totalEl.textContent = money(sum)
+      }
+
+      function tickValue(el) {
+        el.classList.remove('tick')
+        void el.offsetWidth
+        el.classList.add('tick')
+      }
+
+      function resetBill() {
+        itemsEl.innerHTML = ''
+        sum = 0
+        totalEl.textContent = money(0)
+        payEl.classList.remove('on')
+        sentEl.classList.remove('on')
+        mainStat.classList.remove('done')
+        bigEl.classList.remove('done')
+        timerEl.textContent = '0.0s'
+        bigEl.textContent = '0.0s'
+        subEl.textContent = 'Scanning items…'
+      }
+
+      async function play() {
+        resetBill()
+        await wait(500)
+
+        startTimer()
+
+        for (const item of items) {
+          addItem(item)
+          await wait(470)
+        }
+
+        payEl.classList.add('on')
+        subEl.textContent = 'Collecting on UPI…'
+        await wait(420)
+
+        sentEl.classList.add('on')
+        stopTimer()
+        mainStat.classList.add('done')
+        bigEl.classList.add('done')
+        subEl.textContent = 'Invoice sent, stock updated'
+        bills += 1
+        collected += sum
+        tickValue(countEl)
+        countEl.textContent = String(bills)
+        tickValue(collectedEl)
+        collectedEl.textContent = inr(collected)
+        footEl.textContent = 'Bill #2419 closed · GST entry made'
+        await wait(1500)
+
+        // Three more bills, fast.
+        for (let i = 0; i < 3; i++) {
+          resetBill()
+          for (const item of items.slice(0, 2 + (i % 3))) addItem(item, false)
+          await wait(150)
+          payEl.classList.add('on')
+          bills += 1
+          collected += sum
+          timerEl.textContent = '3.1s'
+          bigEl.textContent = '3.1s'
+          mainStat.classList.add('done')
+          bigEl.classList.add('done')
+          subEl.textContent = 'Invoice sent, stock updated'
+          countEl.classList.remove('tick')
+          countEl.classList.add('tick')
+          countEl.textContent = String(bills)
+          collectedEl.classList.remove('tick')
+          collectedEl.classList.add('tick')
+          collectedEl.textContent = inr(collected)
+          await wait(300)
+        }
+
+        // Final card.
+        itemsEl.innerHTML = ''
+        const final = document.createElement('div')
+        final.className = 'final'
+        final.innerHTML =
+          '<div class="label">Today at this counter</div>' +
+          '<div class="big-num">312 bills</div>' +
+          '<div class="note">3.1 s average · 0 pending · GST draft ready</div>'
+        itemsEl.appendChild(final)
+        totalEl.textContent = money(sum)
+        footEl.textContent = 'Billing that keeps up with your counter'
+        subEl.textContent = 'Average across the day'
+      }
+
+      window.addEventListener('load', () => {
+        setTimeout(play, 250)
+      })
+    </script>
+  </body>
+</html>

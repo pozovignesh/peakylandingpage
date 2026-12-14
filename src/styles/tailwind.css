@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Design tokens — dark is the default, light is set by html[data-theme="light"].
+   Dark: #000000 page and panels, #00E06E accent, #FFFFFF text.
+   Panels use the same colour as the page; thin rules separate them.
+   Light: #FFFFFF page, #F3F6F3 panel, #00A34E accent, #0A0A0A text. */
+@theme {
+  --color-paper: #000000;
+  --color-paper-2: #000000;
+  --color-ink: #ffffff;
+  --color-ink-2: #1e1e1e;
+  --color-rust: #00e06e;
+  --color-clay-deep: #6ad39b;
+  --color-rust-soft: #0a0a0a;
+  --color-ochre: #9aa8a1;
+  --color-ochre-soft: #141414;
+  --color-olive: #00e06e;
+  --color-olive-soft: #16a35b;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme. Utilities read these variables, so every colour flips. */
+html[data-theme="light"] {
+  --color-paper: #ffffff;
+  --color-paper-2: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #e6eae6;
+  --color-rust: #00a34e;
+  --color-clay-deep: #0a7a41;
+  --color-rust-soft: #f4f4f4;
+  --color-ochre: #5d6b63;
+  --color-ochre-soft: #f4f4f4;
+  --color-olive: #00a34e;
+  --color-olive-soft: #0a7a41;
+  color-scheme: light;
+}
