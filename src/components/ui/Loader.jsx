@@ -37,7 +37,6 @@ export default function Loader() {
         <p className="loader__name">
           Peaky<span className="loader__accent">Biller</span>
         </p>
-        <p className="loader__text">Loading</p>
       </div>
     </div>
   )

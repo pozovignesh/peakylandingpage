@@ -12,9 +12,9 @@ export default function Hero() {
   return (
     <section id="top" className="pb-12 pt-7 sm:pb-16 sm:pt-10">
       <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-16">
+        <div className="grid gap-10">
           {/* Copy */}
-          <div className="animate-fade-up">
+          <div className="animate-fade-up mx-auto max-w-3xl text-center">
             <span className="label inline-flex items-center">
               Billing software · India
             </span>
@@ -23,13 +23,13 @@ export default function Hero() {
               Billing that keeps up with <span className="text-rust">your counter</span>.
             </h1>
 
-            <p className="mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink/65">
+            <p className="mx-auto mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink/65">
               GST invoices, stock, UPI payments and reports for shops, restaurants and clinics. Bill
               in seconds, keep working when the internet drops, and close the day with numbers you
               trust.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-2.5">
+            <div className="mt-7 flex flex-wrap justify-center gap-2.5">
               <Button href="/pricing" variant="primary" className="!px-5">
                 Start free for 14 days
               </Button>
@@ -42,7 +42,7 @@ export default function Hero() {
               No card needed · Set up in 10 minutes · One account on every screen
             </p>
 
-            <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
               {platforms.map((item) => (
                 <li key={item.name} className="flex items-center text-[0.72rem] text-ink/55">
                   {item.name}
@@ -52,7 +52,7 @@ export default function Hero() {
           </div>
 
           {/* A bill, as your customer sees it */}
-          <div className="animate-fade-up delay-1 lg:pt-2">
+          <div className="animate-fade-up delay-1 mx-auto w-full max-w-xl">
             <div className="rounded-[4px] border border-rust/25 bg-paper-2 p-5">
               <div className="flex items-baseline justify-between border-b border-dashed border-ink/25 pb-3">
                 <div className="bill-shop">
