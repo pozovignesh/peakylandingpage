@@ -52,6 +52,10 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
+
+  &.has-scroll-smoother {
+    scroll-behavior: auto;
+  }
 }
 
 // Clickable elements get a hand cursor. Tailwind v4 resets buttons to
@@ -274,7 +278,24 @@ footer[id] {
   display: grid;
   place-items: center;
   background: var(--color-paper);
-  transition: opacity 0.45s $ease, visibility 0.45s $ease;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.loader--enter {
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loader--in {
+  opacity: 1;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .loader--out {
@@ -299,16 +320,20 @@ footer[id] {
   color: var(--color-ink);
   opacity: 0.12;
   text-shadow: 0 0 18px var(--accent-glow);
+  transform: translate3d(0, 8px, 0) scale(0.985);
   animation: lightOn 0.55s $ease 0.05s forwards;
-  will-change: opacity;
+  will-change: opacity, transform;
 }
 
 @keyframes lightOn {
   0% {
     opacity: 0.12;
+    transform: translate3d(0, 8px, 0) scale(0.985);
   }
+
   100% {
     opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -326,10 +351,10 @@ footer[id] {
   overflow: visible;
 
   text {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 160px;
-    letter-spacing: -0.04em;
+    font-family: var(--font-brand);
+    font-weight: 400;
+    font-size: 168px;
+    letter-spacing: 0.01em;
   }
 }
 
@@ -389,9 +414,19 @@ footer[id] {
     transition: none;
   }
 
+  .loader {
+    transition-duration: 0.1s;
+  }
+
+  .loader--enter,
+  .loader--in {
+    transition-duration: 0.08s;
+  }
+
   .loader__name {
     animation: none;
     opacity: 1;
+    transform: none;
   }
 
   .wm-shine-layer {

@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Loader from './components/ui/Loader'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -16,18 +19,133 @@ import PricingPage from './pages/PricingPage'
 import LoginPage from './pages/LoginPage'
 import ContactPage from './pages/ContactPage'
 
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
+
 function normalizePath(p) {
   const clean = (p || '/').replace(/\/+$/, '')
   return clean === '' ? '/' : clean
+}
+
+function scrollToTopSmooth(animate = true) {
+  const smoother = ScrollSmoother.get()
+  if (smoother) {
+    smoother.scrollTo(0, animate)
+  } else {
+    window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' })
+  }
+}
+
+function scrollToElementSmooth(el) {
+  const smoother = ScrollSmoother.get()
+  if (smoother) {
+    smoother.scrollTo(el, true, 'top 72px')
+  } else {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 }
 
 const HOME_SECTIONS = new Set(['top', 'product', 'solutions', 'customers', 'pricing', 'demo'])
 
 export default function App() {
   const [path, setPath] = useState(() => normalizePath(window.location.pathname))
+  const [loader, setLoader] = useState({ key: 0, mode: 'initial', active: true })
+  const pathRef = useRef(path)
+  pathRef.current = path
+
+  const loaderSeqRef = useRef(0)
+  const transitionActiveRef = useRef(false)
+  const coveredRef = useRef(false)
+  const pendingTargetRef = useRef(null)
+
   const [pendingHash, setPendingHash] = useState(() =>
     window.location.hash ? window.location.hash : null
   )
+
+  const isPricing = path === '/pricing'
+  const isLogin = path === '/login'
+  const isContact = path === '/contact'
+
+  // Initialize GSAP ScrollSmoother on scrollable routes (disabled on /login and reduced motion)
+  useEffect(() => {
+    if (isLogin) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    document.documentElement.classList.add('has-scroll-smoother')
+    const smoother = ScrollSmoother.create({
+      wrapper: '#smooth-wrapper',
+      content: '#smooth-content',
+      smooth: 1.2,
+      smoothTouch: 0.1,
+      effects: true,
+    })
+
+    const onRefresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onRefresh)
+    document.fonts?.ready?.then(onRefresh).catch(() => {})
+
+    return () => {
+      window.removeEventListener('load', onRefresh)
+      smoother.kill()
+      document.documentElement.classList.remove('has-scroll-smoother')
+    }
+  }, [isLogin])
+
+  // Refresh ScrollTrigger height measurements when switching between non-login routes
+  useEffect(() => {
+    if (isLogin) return undefined
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [path, isLogin])
+
+  const navigateTo = useCallback((nextPath, nextHash = null) => {
+    const effectiveCurrent = pendingTargetRef.current ? pendingTargetRef.current.path : pathRef.current
+
+    if (effectiveCurrent === nextPath) {
+      if (nextHash) setPendingHash(nextHash)
+      return
+    }
+
+    const involvesLogin = nextPath === '/login' || effectiveCurrent === '/login'
+    if (involvesLogin) {
+      pendingTargetRef.current = { path: nextPath, hash: nextHash }
+      if (!transitionActiveRef.current || coveredRef.current) {
+        transitionActiveRef.current = true
+        coveredRef.current = false
+        loaderSeqRef.current += 1
+        setLoader({ key: loaderSeqRef.current, mode: 'transition', active: true })
+      }
+      return
+    }
+
+    pathRef.current = nextPath
+    setPath(nextPath)
+    if (nextHash) setPendingHash(nextHash)
+    scrollToTopSmooth(false)
+  }, [])
+
+  const handleLoaderCovered = useCallback(() => {
+    coveredRef.current = true
+    const target = pendingTargetRef.current
+    pendingTargetRef.current = null
+    if (!target) return
+
+    pathRef.current = target.path
+    setPath(target.path)
+    if (target.hash) {
+      setPendingHash(target.hash)
+    } else {
+      setPendingHash(null)
+    }
+    scrollToTopSmooth(false)
+  }, [])
+
+  const handleLoaderDone = useCallback(() => {
+    transitionActiveRef.current = false
+    coveredRef.current = false
+    setLoader((prev) => ({ ...prev, active: false }))
+  }, [])
 
   // Clean any hash present on first load.
   useEffect(() => {
@@ -45,7 +163,7 @@ export default function App() {
     const tryScroll = () => {
       const el = id ? document.getElementById(id) : null
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        scrollToElementSmooth(el)
         window.history.replaceState(null, '', window.location.pathname + window.location.search)
         setPendingHash(null)
         return
@@ -66,8 +184,9 @@ export default function App() {
 
   useEffect(() => {
     const onPop = () => {
-      setPath(normalizePath(window.location.pathname))
-      if (window.location.hash) setPendingHash(window.location.hash)
+      const nextPath = normalizePath(window.location.pathname)
+      const nextHash = window.location.hash || null
+      navigateTo(nextPath, nextHash)
     }
     window.addEventListener('popstate', onPop)
 
@@ -77,6 +196,8 @@ export default function App() {
       const href = a.getAttribute('href')
       if (!href) return
       if (!href.startsWith('#') && !href.startsWith('/')) return
+
+      const activePath = pendingTargetRef.current ? pendingTargetRef.current.path : pathRef.current
 
       // Split href into path and hash parts.
       let pathPart = ''
@@ -92,10 +213,10 @@ export default function App() {
           pathPart = href
         }
       }
-      if (pathPart === '') pathPart = path
+      if (pathPart === '') pathPart = activePath
       else pathPart = normalizePath(pathPart)
 
-      const samePath = pathPart === path
+      const samePath = pathPart === activePath
 
       if (samePath) {
         if (hash) {
@@ -103,17 +224,15 @@ export default function App() {
           const el = id ? document.getElementById(id) : null
           if (el) {
             e.preventDefault()
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            scrollToElementSmooth(el)
             window.history.replaceState(null, '', window.location.pathname + window.location.search)
             return
           }
           // Target not on this page: if it is a home section, go home and scroll there.
-          if (path !== '/' && HOME_SECTIONS.has(id)) {
+          if (activePath !== '/' && HOME_SECTIONS.has(id)) {
             e.preventDefault()
             window.history.pushState(null, '', '/')
-            setPath('/')
-            setPendingHash(hash)
-            window.scrollTo({ top: 0 })
+            navigateTo('/', hash)
             return
           }
           // No target: keep the URL clean.
@@ -123,16 +242,14 @@ export default function App() {
         }
         // Same path, no hash: scroll to top.
         e.preventDefault()
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        scrollToTopSmooth(true)
         return
       }
 
       // Different path: navigate without putting a hash in the URL.
       e.preventDefault()
       window.history.pushState(null, '', pathPart)
-      setPath(pathPart)
-      if (hash) setPendingHash(hash)
-      window.scrollTo({ top: 0 })
+      navigateTo(pathPart, hash || null)
     }
 
     document.addEventListener('click', onClick)
@@ -140,43 +257,52 @@ export default function App() {
       window.removeEventListener('popstate', onPop)
       document.removeEventListener('click', onClick)
     }
-  }, [path])
-
-  const isPricing = path === '/pricing'
-  const isLogin = path === '/login'
-  const isContact = path === '/contact'
+  }, [navigateTo])
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <Loader />
+    <div className={isLogin ? 'h-dvh overflow-hidden bg-paper text-ink' : 'min-h-screen bg-paper text-ink'}>
+      {loader.active ? (
+        <Loader
+          key={loader.key}
+          mode={loader.mode}
+          onCovered={handleLoaderCovered}
+          onDone={handleLoaderDone}
+        />
+      ) : null}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[3px] focus:bg-rust focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
       >
         Skip to content
       </a>
-      <Navbar />
-      {isPricing ? (
-        <PricingPage />
-      ) : isLogin ? (
+      {!isLogin ? <Navbar /> : null}
+      {isLogin ? (
         <LoginPage />
-      ) : isContact ? (
-        <ContactPage />
       ) : (
-        <main id="main" className="main-content">
-          <Hero />
-          <TrustBar />
-          <ScaleStats />
-          <ProductShowcase />
-          <BillingVideo />
-          <Outcomes />
-          <UseCases />
-          <Results />
-          <Blog />
-          <CtaBanner />
-        </main>
+        <div id="smooth-wrapper">
+          <div id="smooth-content" className="pt-16">
+            {isPricing ? (
+              <PricingPage />
+            ) : isContact ? (
+              <ContactPage />
+            ) : (
+              <main id="main" className="main-content">
+                <Hero />
+                <TrustBar />
+                <ScaleStats />
+                <ProductShowcase />
+                <BillingVideo />
+                <Outcomes />
+                <UseCases />
+                <Results />
+                <Blog />
+                <CtaBanner />
+              </main>
+            )}
+            <Footer />
+          </div>
+        </div>
       )}
-      <Footer />
     </div>
   )
 }

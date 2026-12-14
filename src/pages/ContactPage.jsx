@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
-import Logo from '../components/ui/Logo'
 
 const _m = ['pozo.vignesh', 'gmail.com'].join('@')
 const ENDPOINT = `https://formsubmit.co/ajax/${_m}`
@@ -72,25 +70,12 @@ export default function ContactPage() {
         <div className="shell relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           {/* Left copy */}
           <div className="contact-copy">
-            <Logo />
-            <p className="label mt-10 !text-rust">Contact us</p>
-            <h1 className="mt-3 max-w-md text-[2.1rem] leading-[1.08] text-ink sm:text-[2.8rem]">
+            <h1 className="max-w-md text-[2.1rem] leading-[1.08] text-ink sm:text-[2.8rem]">
               Talk to the PeakyBiller team
             </h1>
             <p className="mt-4 max-w-md text-[1rem] leading-relaxed text-ink/60">
               Send an enquiry and we will get back to you the same day.
             </p>
-            <ul className="mt-8 space-y-3 border-t border-ink/15 pt-6">
-              <li className="flex items-baseline gap-2.5 text-[0.92rem] text-ink/65">
-                <Check size={14} strokeWidth={3} className="mt-0.5 shrink-0 text-rust" aria-hidden="true" /> Free setup call for new counters.
-              </li>
-              <li className="flex items-baseline gap-2.5 text-[0.92rem] text-ink/65">
-                <Check size={14} strokeWidth={3} className="mt-0.5 shrink-0 text-rust" aria-hidden="true" /> Hardware, GST and migration help included.
-              </li>
-              <li className="flex items-baseline gap-2.5 text-[0.92rem] text-ink/65">
-                <Check size={14} strokeWidth={3} className="mt-0.5 shrink-0 text-rust" aria-hidden="true" /> Reply on the same day, Monday to Saturday.
-              </li>
-            </ul>
           </div>
 
           {/* Form */}

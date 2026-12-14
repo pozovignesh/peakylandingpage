@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
 import ThemeToggle from '../ui/ThemeToggle'
@@ -9,7 +10,10 @@ export default function Navbar() {
   const [solid, setSolid] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 8)
+    const onScroll = () => {
+      const y = ScrollSmoother.get()?.scrollTop() ?? window.scrollY
+      setSolid(y > 8)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -17,7 +21,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-paper/95 backdrop-blur transition-all duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-paper/95 backdrop-blur transition-all duration-200 ${
         solid ? 'border-ink/20 shadow-sm bg-paper' : 'border-transparent'
       }`}
     >
@@ -101,7 +105,7 @@ export default function Navbar() {
             <Button href="/login" variant="ghost" onClick={() => setOpen(false)}>
               Log in
             </Button>
-            <Button href="/pricing" variant="primary">
+            <Button href="/pricing" variant="primary" onClick={() => setOpen(false)}>
               Start free
             </Button>
           </div>

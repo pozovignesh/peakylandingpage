@@ -1,8 +1,18 @@
+import { ArrowUp } from 'lucide-react'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Logo from '../ui/Logo'
 import FooterWordmark from '../ui/FooterWordmark'
 import { footerColumns } from '../../data/content'
 
 export default function Footer() {
+  const scrollToTop = () => {
+    const smoother = ScrollSmoother.get()
+    if (smoother) {
+      smoother.scrollTo(0, true)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
   return (
     <footer id="demo" className="border-t border-ink/15">
       <div className="shell py-12 sm:py-16">
@@ -51,7 +61,7 @@ export default function Footer() {
           <p className="num text-[0.75rem] text-ink/45">
             © {new Date().getFullYear()} PeakyBiller Technologies
           </p>
-          <div className="flex flex-wrap gap-5 text-[0.75rem] text-ink/45">
+          <div className="flex flex-wrap items-center gap-5 text-[0.75rem] text-ink/45">
             <a href="#top" className="hover:text-ink">
               Privacy
             </a>
@@ -61,6 +71,14 @@ export default function Footer() {
             <a href="#top" className="hover:text-ink">
               Status
             </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-ink/20 px-2.5 py-1 text-[0.75rem] font-medium text-ink/70 transition-colors hover:border-rust hover:text-rust"
+            >
+              Back to top <ArrowUp size={13} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
