@@ -56,12 +56,6 @@ export default function Contact() {
     }
   }
 
-  const mailtoHref = `mailto:pozo.vignesh@gmail.com?subject=${encodeURIComponent(
-    'PeakyBiller enquiry'
-  )}&body=${encodeURIComponent(
-    `First name: ${form.firstName}\nLast name: ${form.lastName}\nMobile: ${form.mobile}\nEmail: ${form.email}\nComment: ${form.comment}`
-  )}`
-
   return (
     <section id="contact" className="section-pad bg-paper">
       <div className="shell">
@@ -159,12 +153,6 @@ export default function Contact() {
               >
                 {status === 'loading' ? 'Sending...' : 'Send enquiry'}
               </button>
-              <a
-                href={mailtoHref}
-                className="text-[0.9rem] font-medium text-ink/60 underline decoration-ink/20 underline-offset-4 hover:text-ink"
-              >
-                Or email directly
-              </a>
             </div>
 
             {message ? (
