@@ -5,46 +5,22 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Loader from './components/ui/Loader'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
-import Hero from './components/sections/Hero'
-import TrustBar from './components/sections/TrustBar'
-import ScaleStats from './components/sections/ScaleStats'
-import ProductShowcase from './components/sections/ProductShowcase'
-import BillingVideo from './components/sections/BillingVideo'
-import Outcomes from './components/sections/Outcomes'
-import UseCases from './components/sections/UseCases'
-import Results from './components/sections/Results'
-import Blog from './components/sections/Blog'
-import CtaBanner from './components/sections/CtaBanner'
+import HomePage from './pages/HomePage'
 import PricingPage from './pages/PricingPage'
 import LoginPage from './pages/LoginPage'
 import ContactPage from './pages/ContactPage'
+import {
+  HOME_SECTIONS,
+  ROUTES,
+  normalizePath,
+  resolveRoute,
+  scrollToElementSmooth,
+  scrollToTopSmooth,
+} from './routes/router'
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 
-function normalizePath(p) {
-  const clean = (p || '/').replace(/\/+$/, '')
-  return clean === '' ? '/' : clean
-}
-
-function scrollToTopSmooth(animate = true) {
-  const smoother = ScrollSmoother.get()
-  if (smoother) {
-    smoother.scrollTo(0, animate)
-  } else {
-    window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' })
-  }
-}
-
-function scrollToElementSmooth(el) {
-  const smoother = ScrollSmoother.get()
-  if (smoother) {
-    smoother.scrollTo(el, true, 'top 72px')
-  } else {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-}
-
-const HOME_SECTIONS = new Set(['top', 'product', 'solutions', 'customers', 'pricing', 'demo'])
+const STATIC_EXT_RE = /\.[a-z0-9]+$/i
 
 export default function App() {
   const [path, setPath] = useState(() => normalizePath(window.location.pathname))
@@ -61,9 +37,10 @@ export default function App() {
     window.location.hash ? window.location.hash : null
   )
 
-  const isPricing = path === '/pricing'
-  const isLogin = path === '/login'
-  const isContact = path === '/contact'
+  const route = resolveRoute(path)
+  const isPricing = route === ROUTES.PRICING
+  const isLogin = route === ROUTES.LOGIN
+  const isContact = route === ROUTES.CONTACT
 
   // Initialize GSAP ScrollSmoother on scrollable routes (disabled on /login and reduced motion)
   useEffect(() => {
@@ -97,17 +74,20 @@ export default function App() {
       ScrollTrigger.refresh()
     })
     return () => cancelAnimationFrame(raf)
-  }, [path, isLogin])
+  }, [route, isLogin])
 
   const navigateTo = useCallback((nextPath, nextHash = null) => {
     const effectiveCurrent = pendingTargetRef.current ? pendingTargetRef.current.path : pathRef.current
+    const currentRoute = resolveRoute(effectiveCurrent)
+    const nextRoute = resolveRoute(nextPath)
 
-    if (effectiveCurrent === nextPath) {
+    if (effectiveCurrent === nextPath || (currentRoute === nextRoute && currentRoute === ROUTES.HOME)) {
       if (nextHash) setPendingHash(nextHash)
+      else scrollToTopSmooth(true)
       return
     }
 
-    const involvesLogin = nextPath === '/login' || effectiveCurrent === '/login'
+    const involvesLogin = nextRoute === ROUTES.LOGIN || currentRoute === ROUTES.LOGIN
     if (involvesLogin) {
       pendingTargetRef.current = { path: nextPath, hash: nextHash }
       if (!transitionActiveRef.current || coveredRef.current) {
@@ -161,6 +141,12 @@ export default function App() {
     let attempts = 0
     let timer = null
     const tryScroll = () => {
+      if (id === 'top') {
+        scrollToTopSmooth(true)
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+        setPendingHash(null)
+        return
+      }
       const el = id ? document.getElementById(id) : null
       if (el) {
         scrollToElementSmooth(el)
@@ -180,7 +166,7 @@ export default function App() {
     return () => {
       if (timer) clearTimeout(timer)
     }
-  }, [path, pendingHash])
+  }, [route, pendingHash])
 
   useEffect(() => {
     const onPop = () => {
@@ -191,11 +177,21 @@ export default function App() {
     window.addEventListener('popstate', onPop)
 
     const onClick = (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return
+      }
       const a = e.target.closest('a')
       if (!a) return
+      const targetAttr = a.getAttribute('target')
+      if (targetAttr && targetAttr !== '_self') return
+      if (a.hasAttribute('download')) return
+
       const href = a.getAttribute('href')
-      if (!href) return
+      if (!href || href.startsWith('//')) return
       if (!href.startsWith('#') && !href.startsWith('/')) return
+
+      const pathOnly = href.split(/[?#]/)[0]
+      if (pathOnly && STATIC_EXT_RE.test(pathOnly)) return
 
       const activePath = pendingTargetRef.current ? pendingTargetRef.current.path : pathRef.current
 
@@ -216,11 +212,17 @@ export default function App() {
       if (pathPart === '') pathPart = activePath
       else pathPart = normalizePath(pathPart)
 
-      const samePath = pathPart === activePath
+      const sameRoute = resolveRoute(pathPart) === resolveRoute(activePath)
 
-      if (samePath) {
+      if (sameRoute) {
         if (hash) {
           const id = hash.slice(1)
+          if (id === 'top') {
+            e.preventDefault()
+            scrollToTopSmooth(true)
+            window.history.replaceState(null, '', window.location.pathname + window.location.search)
+            return
+          }
           const el = id ? document.getElementById(id) : null
           if (el) {
             e.preventDefault()
@@ -229,10 +231,10 @@ export default function App() {
             return
           }
           // Target not on this page: if it is a home section, go home and scroll there.
-          if (activePath !== '/' && HOME_SECTIONS.has(id)) {
+          if (resolveRoute(activePath) !== ROUTES.HOME && HOME_SECTIONS.has(id)) {
             e.preventDefault()
-            window.history.pushState(null, '', '/')
-            navigateTo('/', hash)
+            window.history.pushState(null, '', ROUTES.HOME)
+            navigateTo(ROUTES.HOME, hash)
             return
           }
           // No target: keep the URL clean.
@@ -240,13 +242,13 @@ export default function App() {
           window.history.replaceState(null, '', window.location.pathname + window.location.search)
           return
         }
-        // Same path, no hash: scroll to top.
+        // Same route, no hash: scroll to top.
         e.preventDefault()
         scrollToTopSmooth(true)
         return
       }
 
-      // Different path: navigate without putting a hash in the URL.
+      // Different route: navigate without putting a hash in the URL.
       e.preventDefault()
       window.history.pushState(null, '', pathPart)
       navigateTo(pathPart, hash || null)
@@ -279,25 +281,14 @@ export default function App() {
       {isLogin ? (
         <LoginPage />
       ) : (
-        <div id="smooth-wrapper">
-          <div id="smooth-content" className="pt-16">
+        <div id="smooth-wrapper" className="smooth-scroll-wrapper">
+          <div id="smooth-content" className="smooth-scroll-content pt-16">
             {isPricing ? (
               <PricingPage />
             ) : isContact ? (
               <ContactPage />
             ) : (
-              <main id="main" className="main-content">
-                <Hero />
-                <TrustBar />
-                <ScaleStats />
-                <ProductShowcase />
-                <BillingVideo />
-                <Outcomes />
-                <UseCases />
-                <Results />
-                <Blog />
-                <CtaBanner />
-              </main>
+              <HomePage />
             )}
             <Footer />
           </div>

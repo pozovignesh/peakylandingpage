@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
-import DashboardMock from '../ui/DashboardMock'
+import DashboardMock from '../pos/DashboardMock'
 import Button from '../ui/Button'
 import Reveal from '../ui/Reveal'
 import { platforms, productTabs } from '../../data/content'

@@ -9,17 +9,17 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --rule-strong: rgba(255, 255, 255, 0.32);
   --ghost-hover: rgba(255, 255, 255, 0.08);
   --label-mute: rgba(255, 255, 255, 0.55);
-  --accent-line: rgba(0, 224, 110, 0.16);
-  --accent-line-hover: rgba(0, 224, 110, 0.34);
-  --accent-glow: rgba(0, 224, 110, 0.45);
+  --accent-line: rgba(0, 224, 110, 0.34);
+  --accent-line-hover: rgba(0, 224, 110, 0.62);
+  --accent-glow: rgba(0, 224, 110, 0.72);
   --invert-bg: #ffffff;
   --invert-ink: #000000;
   --ld-paper: #ffffff;
   --ld-ink: #000000;
   --ld-line: rgba(0, 0, 0, 0.14);
-  --wm-base: rgba(255, 255, 255, 0.14);
+  --wm-base: rgba(0, 224, 110, 0.2);
   --wm-shine: var(--color-rust);
-  --wm-glow: rgba(0, 224, 110, 0.28);
+  --wm-glow: rgba(0, 224, 110, 0.48);
   --wm-glint: rgba(255, 255, 255, 0.92);
 }
 
@@ -28,17 +28,17 @@ html[data-theme="light"] {
   --rule-strong: rgba(0, 0, 0, 0.3);
   --ghost-hover: rgba(0, 0, 0, 0.05);
   --label-mute: rgba(0, 0, 0, 0.55);
-  --accent-line: rgba(0, 163, 78, 0.3);
-  --accent-line-hover: rgba(0, 163, 78, 0.55);
-  --accent-glow: rgba(0, 163, 78, 0.25);
+  --accent-line: rgba(0, 163, 78, 0.42);
+  --accent-line-hover: rgba(0, 163, 78, 0.72);
+  --accent-glow: rgba(0, 163, 78, 0.42);
   --invert-bg: #0a0a0a;
   --invert-ink: #ffffff;
   --ld-paper: #111111;
   --ld-ink: #ffffff;
   --ld-line: rgba(255, 255, 255, 0.16);
-  --wm-base: rgba(0, 0, 0, 0.09);
+  --wm-base: rgba(0, 163, 78, 0.15);
   --wm-shine: var(--color-rust);
-  --wm-glow: rgba(0, 163, 78, 0.22);
+  --wm-glow: rgba(0, 163, 78, 0.38);
   --wm-glint: rgba(0, 163, 78, 0.35);
 }
 
@@ -168,12 +168,13 @@ footer[id] {
   border: 1px solid var(--accent-line);
   border-radius: 4px;
   background: var(--color-paper-2);
+  box-shadow: 0 18px 50px -34px var(--accent-glow);
   overflow: hidden;
   transition: border-color 0.35s $ease, box-shadow 0.35s $ease;
 
   &:hover {
     border-color: var(--accent-line-hover);
-    box-shadow: 0 18px 50px -30px var(--accent-glow);
+    box-shadow: 0 22px 60px -28px var(--accent-glow);
   }
 }
 
@@ -207,18 +208,22 @@ footer[id] {
   &--primary {
     background: var(--color-rust);
     color: var(--color-paper);
+    box-shadow: 0 8px 26px -10px var(--accent-glow);
 
     &:hover {
       background: color-mix(in srgb, var(--color-rust) 82%, var(--color-ink));
+      box-shadow: 0 12px 32px -8px var(--accent-glow);
     }
   }
 
   &--rust {
     background: var(--color-rust);
     color: var(--color-paper);
+    box-shadow: 0 8px 26px -10px var(--accent-glow);
 
     &:hover {
       background: color-mix(in srgb, var(--color-rust) 82%, var(--color-ink));
+      box-shadow: 0 12px 32px -8px var(--accent-glow);
     }
   }
 
