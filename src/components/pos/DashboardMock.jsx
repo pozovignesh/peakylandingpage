@@ -20,9 +20,9 @@ const payments = [
   { name: 'Cash · 3:20 pm', value: '₹980' },
 ]
 
-export default function DashboardMock() {
+export default function DashboardMock({ className = '' }) {
   return (
-    <div className="flex bg-paper-2">
+    <div className={`flex bg-paper-2 ${className}`}>
       {/* Side rail */}
       <aside className="hidden w-[3.5rem] shrink-0 flex-col items-center gap-2.5 border-r border-ink/12 bg-paper/50 py-4 sm:flex">
         <span className="grid h-7 w-7 place-items-center rounded-[3px] bg-rust font-display text-sm text-paper">

@@ -12,7 +12,7 @@ export default function ProductShowcase() {
 
   return (
     <section id="product" className="section border-b border-ink/15">
-      <div className="shell">
+      <div className="showcase-div-1 shell">
         <Reveal>
           <SectionHeading
             index="01"
@@ -22,9 +22,9 @@ export default function ProductShowcase() {
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-16">
+        <div className="showcase-div-2 mt-10 grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-16">
           {/* Index list */}
-          <div className="border-t border-ink/15 lg:border-t-0">
+          <div className="showcase-div-3 border-t border-ink/15 lg:border-t-0">
             {productTabs.map((item, i) => {
               const isActive = item.id === active
               return (
@@ -73,7 +73,7 @@ export default function ProductShowcase() {
               ))}
             </ul>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="showcase-div-4 mt-7 flex flex-wrap items-center gap-4">
               <Button href="#demo" variant="ghost" className="!px-4 !py-2 !text-[0.8rem]">
                 See it live
               </Button>
@@ -82,22 +82,20 @@ export default function ProductShowcase() {
           </Reveal>
         </div>
 
-        <div className="mt-10">
-          <DashboardMock />
-        </div>
+        <DashboardMock className="showcase-div-5 mt-10" />
 
         {/* Every screen */}
         <Reveal delay={60} className="mt-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/20 pt-4">
+          <div className="showcase-div-6 flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/20 pt-4">
             <p className="label !text-ink/45">Same account, five screens</p>
             <p className="text-[0.75rem] text-ink/40">
               Your bill series, stock and reports stay in sync
             </p>
           </div>
 
-          <div className="mt-5 grid gap-px border border-ink/15 bg-ink/12 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="showcase-div-7 mt-5 grid gap-px border border-ink/15 bg-ink/12 sm:grid-cols-3 lg:grid-cols-5">
             {platforms.map((item, i) => (
-              <div key={item.name} className="lift bg-paper px-4 py-5">
+              <div key={item.name} className="showcase-div-8 lift bg-paper px-4 py-5">
                 <span className="num text-[0.58rem] font-medium tracking-[0.14em] text-rust/80">
                   0{i + 1}
                 </span>

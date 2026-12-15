@@ -1,4 +1,4 @@
-import { ScrollSmoother } from 'gsap/ScrollSmoother'
+import { scrollToElement, scrollToTop } from './smoothScroll'
 
 export const ROUTES = {
   HOME: '/',
@@ -31,19 +31,9 @@ export function resolveRoute(path) {
 }
 
 export function scrollToTopSmooth(animate = true) {
-  const smoother = ScrollSmoother.get()
-  if (smoother) {
-    smoother.scrollTo(0, animate)
-  } else {
-    window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' })
-  }
+  scrollToTop(animate)
 }
 
 export function scrollToElementSmooth(el) {
-  const smoother = ScrollSmoother.get()
-  if (smoother) {
-    smoother.scrollTo(el, true, 'top 72px')
-  } else {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  scrollToElement(el)
 }

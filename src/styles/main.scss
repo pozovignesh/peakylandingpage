@@ -9,9 +9,9 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --rule-strong: rgba(255, 255, 255, 0.32);
   --ghost-hover: rgba(255, 255, 255, 0.08);
   --label-mute: rgba(255, 255, 255, 0.55);
-  --accent-line: rgba(0, 224, 110, 0.34);
-  --accent-line-hover: rgba(0, 224, 110, 0.62);
-  --accent-glow: rgba(0, 224, 110, 0.72);
+  --accent-line: rgba(0, 224, 110, 0.52);
+  --accent-line-hover: rgba(0, 224, 110, 0.85);
+  --accent-glow: rgba(0, 224, 110, 0.88);
   --invert-bg: #ffffff;
   --invert-ink: #000000;
   --ld-paper: #ffffff;
@@ -19,8 +19,9 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ld-line: rgba(0, 0, 0, 0.14);
   --wm-base: rgba(0, 224, 110, 0.2);
   --wm-shine: var(--color-rust);
-  --wm-glow: rgba(0, 224, 110, 0.48);
+  --wm-glow: rgba(0, 224, 110, 0.62);
   --wm-glint: rgba(255, 255, 255, 0.92);
+  --shine-hi: #ffffff;
 }
 
 html[data-theme="light"] {
@@ -28,9 +29,9 @@ html[data-theme="light"] {
   --rule-strong: rgba(0, 0, 0, 0.3);
   --ghost-hover: rgba(0, 0, 0, 0.05);
   --label-mute: rgba(0, 0, 0, 0.55);
-  --accent-line: rgba(0, 163, 78, 0.42);
-  --accent-line-hover: rgba(0, 163, 78, 0.72);
-  --accent-glow: rgba(0, 163, 78, 0.42);
+  --accent-line: rgba(0, 163, 78, 0.55);
+  --accent-line-hover: rgba(0, 163, 78, 0.88);
+  --accent-glow: rgba(0, 163, 78, 0.58);
   --invert-bg: #0a0a0a;
   --invert-ink: #ffffff;
   --ld-paper: #111111;
@@ -38,24 +39,49 @@ html[data-theme="light"] {
   --ld-line: rgba(255, 255, 255, 0.16);
   --wm-base: rgba(0, 163, 78, 0.15);
   --wm-shine: var(--color-rust);
-  --wm-glow: rgba(0, 163, 78, 0.38);
+  --wm-glow: rgba(0, 163, 78, 0.52);
   --wm-glint: rgba(0, 163, 78, 0.35);
+  --shine-hi: #7dffc0;
 }
 
 @mixin section-space {
-  padding-block: 4.25rem;
+  padding-block: 2rem;
 
   @media (min-width: 768px) {
-    padding-block: 6.5rem;
+    padding-block: 3rem;
   }
 }
 
 html {
+  // One step bigger base size so every rem text size grows a little.
+  font-size: 17px;
   scroll-behavior: smooth;
 
-  &.has-scroll-smoother {
+  &.has-lenis {
     scroll-behavior: auto;
   }
+}
+
+// Lenis smooth scroll base rules.
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 // Clickable elements get a hand cursor. Tailwind v4 resets buttons to
@@ -79,6 +105,7 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500;
   transition: background-color 0.3s $ease, color 0.3s $ease;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -90,6 +117,8 @@ body {
   color: var(--color-paper);
 }
 
+// Headings use Bebas Neue (the Netflix-style condensed face).
+// Numbers, logo and small labels keep Poppins via --font-display.
 h1,
 h2,
 h3,
@@ -106,6 +135,113 @@ h4 {
   letter-spacing: -0.03em;
 }
 
+// Hero tagline — smooth shine sweep, no shadow.
+.hero-shine {
+  display: block;
+  text-transform: capitalize;
+  background-image: linear-gradient(
+    100deg,
+    var(--color-rust) 0%,
+    var(--color-rust) 38%,
+    var(--shine-hi) 50%,
+    var(--color-rust) 62%,
+    var(--color-rust) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: heroShineSmooth 5s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes heroShineSmooth {
+  0% {
+    background-position: 130% 0;
+  }
+
+  100% {
+    background-position: -130% 0;
+  }
+}
+
+// Trust bar marquee — customer names scroll left forever.
+.trust-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.trust-marquee__track {
+  animation: trustMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.trust-marquee:hover .trust-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes trustMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+// Green scrollbar that matches the accent in both themes.
+html {
+  scrollbar-color: var(--color-rust) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-rust);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rust);
+  filter: brightness(1.15);
+}
+
+// Navbar slides in fixed when scrolling up and scrolls away when going down.
+.navbar-header {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s $ease,
+    border-color 0.3s $ease,
+    box-shadow 0.3s $ease;
+  will-change: transform;
+}
+
+.navbar-header--shown {
+  transform: translate3d(0, 0, 0);
+}
+
+.navbar-header--hidden {
+  transform: translate3d(0, -100%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-header {
+    transition: none;
+  }
+}
+
 // Sticky header offset for in-page anchors.
 section[id],
 footer[id] {
@@ -117,14 +253,14 @@ footer[id] {
   width: 100%;
   max-width: 88rem;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 2rem;
 
   @media (min-width: 640px) {
-    padding-inline: 2rem;
+    padding-inline: 3rem;
   }
 
   @media (min-width: 1024px) {
-    padding-inline: 2.5rem;
+    padding-inline: 3.5rem;
   }
 }
 
@@ -251,15 +387,19 @@ footer[id] {
 // Scroll reveal — added by <Reveal /> when the block enters the viewport.
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(30px) scale(0.985);
+  filter: blur(6px);
   transition:
-    opacity 0.75s $ease,
-    transform 0.75s $ease;
+    opacity 0.85s $ease,
+    transform 0.85s $ease,
+    filter 0.85s $ease;
+  will-change: opacity, transform, filter;
 }
 
 .reveal--in {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 // Cards that lift a little on hover.
@@ -273,6 +413,27 @@ footer[id] {
     transform: translateY(-3px);
     border-color: var(--accent-line);
   }
+}
+
+// Bento section stays dark in both themes. Tokens are reset locally so
+// text-ink, bg-paper-2 and border-ink inside it keep dark values.
+.bento-dark {
+  --color-paper: #000000;
+  --color-paper-2: #0c0f0d;
+  --color-ink: #ffffff;
+  --color-ink-2: #1e1e1e;
+  --color-rust: #00e06e;
+  --rule: rgba(255, 255, 255, 0.14);
+  --rule-strong: rgba(255, 255, 255, 0.32);
+  --ghost-hover: rgba(255, 255, 255, 0.08);
+  --label-mute: rgba(255, 255, 255, 0.55);
+  --accent-line: rgba(0, 224, 110, 0.28);
+  --accent-line-hover: rgba(0, 224, 110, 0.5);
+  color-scheme: dark;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
 }
 
 // Page loader — the brand name lights up like a sign turning on.
@@ -356,8 +517,8 @@ footer[id] {
   overflow: visible;
 
   text {
-    font-family: var(--font-brand);
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 168px;
     letter-spacing: 0.01em;
   }
@@ -416,6 +577,7 @@ footer[id] {
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 
@@ -440,6 +602,15 @@ footer[id] {
 
   .wm-glint-layer {
     display: none;
+  }
+
+  .trust-marquee__track {
+    animation: none;
+  }
+
+  .hero-shine {
+    animation: none;
+    opacity: 1;
   }
 
   .lift,

@@ -10,14 +10,14 @@
   --color-ink: #ffffff;
   --color-ink-2: #1e1e1e;
   --color-rust: #00e06e;
-  --color-clay-deep: #6ad39b;
-  --color-rust-soft: #0a0a0a;
-  --color-ochre: #9aa8a1;
-  --color-ochre-soft: #141414;
+  --color-clay-deep: #4dff9d;
+  --color-rust-soft: #071a10;
+  --color-ochre: #a8c8b8;
+  --color-ochre-soft: #0a1f14;
   --color-olive: #00e06e;
   --color-olive-soft: #16a35b;
 
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 

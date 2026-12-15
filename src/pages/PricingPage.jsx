@@ -68,7 +68,7 @@ export default function PricingPage() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-rust/10 blur-3xl"
         />
-        <div className="shell relative py-16 text-center sm:py-24">
+        <div className="shell relative pb-10 pt-24 text-center sm:pb-14 sm:pt-28">
           <p className="label !text-rust">Pricing</p>
           <h1 className="mt-3 text-[2rem] leading-[1.05] text-ink sm:text-[3rem]">
             Flexible pricing plans for you

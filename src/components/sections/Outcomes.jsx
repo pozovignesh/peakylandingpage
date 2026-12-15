@@ -13,7 +13,7 @@ const day = [
 export default function Outcomes() {
   return (
     <section id="solutions" className="section border-b border-ink/15 bg-paper-2/50">
-      <div className="shell">
+      <div className="outcomes-div-1 shell">
         <Reveal>
           <SectionHeading
             index="02"
@@ -24,7 +24,7 @@ export default function Outcomes() {
         </Reveal>
 
         {/* Three cards */}
-        <div className="mt-10 grid gap-px border border-ink/15 bg-ink/12 sm:grid-cols-3">
+        <div className="outcomes-div-2 mt-10 grid gap-px border border-ink/15 bg-ink/12 sm:grid-cols-3">
           {outcomes.map((item, i) => (
             <Reveal key={item.title} delay={i * 80} className="flex flex-col bg-paper p-5 sm:p-6 lift">
               <span className="num font-display text-[1.6rem] leading-none text-rust/80">
@@ -38,7 +38,7 @@ export default function Outcomes() {
         </div>
 
         {/* A day at the counter, as a strip */}
-        <div className="mt-10 grid gap-px border-y border-ink/15 bg-ink/12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="outcomes-div-3 mt-10 grid gap-px border-y border-ink/15 bg-ink/12 sm:grid-cols-2 lg:grid-cols-4">
           {day.map((row, i) => (
             <Reveal key={row.time} delay={i * 70} className="bg-paper-2 px-4 py-5">
               <span className="num text-[0.66rem] font-medium text-rust">{row.time}</span>
@@ -48,11 +48,11 @@ export default function Outcomes() {
         </div>
 
         <Reveal delay={80} className="mt-7 flex flex-wrap items-end justify-between gap-5">
-          <div className="outcome-collection">
+          <div className="outcomes-div-4 outcome-collection">
             <span className="label">Today's collection</span>
             <p className="num font-display text-[2.1rem] leading-none text-ink">₹1,84,250</p>
           </div>
-          <div className="outcome-actions flex items-center gap-4">
+          <div className="outcomes-div-5 outcome-actions flex items-center gap-4">
             <span className="num text-[0.8rem] font-semibold text-rust">+18% vs last week</span>
             <Button href="#demo" variant="primary" className="!px-4 !py-2 !text-[0.8rem]">
               Find your setup

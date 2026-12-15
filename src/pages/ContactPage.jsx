@@ -64,7 +64,7 @@ export default function ContactPage() {
 
   return (
     <main id="main" className="main-content">
-      <section className="relative overflow-hidden py-12 sm:py-20">
+      <section className="relative overflow-hidden pb-10 pt-32 sm:pb-14 sm:pt-36">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-rust/15 blur-3xl"

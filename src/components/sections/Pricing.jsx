@@ -6,11 +6,11 @@ import { pricingPlans, pricingNotes } from '../../data/content'
 export default function Pricing() {
   return (
     <section id="pricing" className="section border-b border-ink/15">
-      <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-16">
-          {/* Sticky side note */}
-          <Reveal className="lg:sticky lg:top-24 lg:self-start">
-            <div className="flex items-center gap-2">
+      <div className="pricing-div-1 shell">
+        <div className="pricing-div-2 grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-16">
+          {/* Side note — scrolls with the page */}
+          <Reveal className="lg:self-start">
+            <div className="pricing-div-3 flex items-center gap-2">
               <span className="num font-display text-[0.95rem] leading-none text-rust">05</span>
               <span className="h-px w-8 bg-ink/20" />
             </div>
@@ -36,7 +36,7 @@ export default function Pricing() {
           </Reveal>
 
           {/* Plan rows */}
-          <div className="border-t border-ink/20">
+          <div className="pricing-div-4 border-t border-ink/20">
             {pricingPlans.map((plan, i) => {
               const featured = plan.highlight
               return (
@@ -47,9 +47,9 @@ export default function Pricing() {
                     featured ? '-mx-4 border-l-2 border-l-rust bg-paper-2/70 px-4' : ''
                   }`}
                 >
-                  <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_auto] sm:items-start">
-                    <div className="plan-body">
-                      <div className="flex flex-wrap items-center gap-3">
+                  <div className="pricing-div-5 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_auto] sm:items-start">
+                    <div className="pricing-div-6 plan-body">
+                      <div className="pricing-div-7 flex flex-wrap items-center gap-3">
                         <h3 className="font-display text-[1.35rem] leading-none text-ink">
                           {plan.name}
                         </h3>
@@ -76,7 +76,7 @@ export default function Pricing() {
                       </ul>
                     </div>
 
-                    <div className="sm:w-40 sm:text-right">
+                    <div className="pricing-div-8 sm:w-40 sm:text-right">
                       <p className="num font-display text-[2.2rem] leading-none text-ink">
                         {plan.price}
                       </p>

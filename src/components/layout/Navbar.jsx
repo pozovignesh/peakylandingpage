@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ScrollSmoother } from 'gsap/ScrollSmoother'
+import { useEffect, useRef, useState } from 'react'
+import { getLenis } from '../../routes/smoothScroll'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
 import ThemeToggle from '../ui/ThemeToggle'
@@ -8,11 +8,25 @@ import { navLinks } from '../../data/content'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
+  const [shown, setShown] = useState(true)
+  const lastY = useRef(0)
 
   useEffect(() => {
     const onScroll = () => {
-      const y = ScrollSmoother.get()?.scrollTop() ?? window.scrollY
+      const y = getLenis()?.scroll ?? window.scrollY
       setSolid(y > 8)
+
+      const prevY = lastY.current
+      lastY.current = y
+
+      if (y <= 60) {
+        setShown(true)
+      } else if (y < prevY - 8) {
+        setShown(true)
+      } else if (y > prevY + 8) {
+        setShown(false)
+        setOpen(false)
+      }
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -21,9 +35,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-paper/95 backdrop-blur transition-all duration-200 ${
+      className={`navbar-header fixed inset-x-0 top-0 z-50 border-b bg-paper/95 backdrop-blur ${
         solid ? 'border-ink/20 shadow-sm bg-paper' : 'border-transparent'
-      }`}
+      } ${shown ? 'navbar-header--shown' : 'navbar-header--hidden'}`}
     >
       <div className="shell flex h-16 items-center justify-between gap-6">
         <Logo />

@@ -8,9 +8,24 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
 
   useEffect(() => {
     const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    if (!el) return undefined
+
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       setShown(true)
-      return
+      return undefined
+    }
+
+    // Any block at or above the current viewport is already "in": show it
+    // straight away. This covers a refresh in the middle of the page and
+    // browser scroll restoration.
+    const isRevealed = () => el.getBoundingClientRect().top < window.innerHeight * 0.92
+
+    if (isRevealed()) {
+      setShown(true)
+      return undefined
     }
 
     const observer = new IntersectionObserver(
@@ -24,7 +39,25 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+
+    const onRestore = () => {
+      if (isRevealed()) {
+        setShown(true)
+        observer.disconnect()
+        removeListeners()
+      }
+    }
+    const removeListeners = () => {
+      window.removeEventListener('scroll', onRestore)
+      window.removeEventListener('load', onRestore)
+    }
+    window.addEventListener('scroll', onRestore, { passive: true })
+    window.addEventListener('load', onRestore)
+
+    return () => {
+      observer.disconnect()
+      removeListeners()
+    }
   }, [])
 
   return (

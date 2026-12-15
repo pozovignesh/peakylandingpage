@@ -3,8 +3,6 @@ import {
   ArrowLeft,
   BarChart3,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Eye,
   EyeOff,
   Headphones,
@@ -145,7 +143,6 @@ function DigitCodeInput({
 
 export default function LoginPage() {
   const [flow, setFlow] = useState('email') // email | new-otp | new-setup | existing-login | forgot-reset | signed-in
-  const [slide, setSlide] = useState(0)
 
   const [email, setEmail] = useState('')
   const [rememberMe, setRememberMe] = useState(true)
@@ -522,15 +519,7 @@ export default function LoginPage() {
     }
   }
 
-  const prevSlide = () => {
-    setSlide((s) => (s - 1 + FEATURE_SLIDES.length) % FEATURE_SLIDES.length)
-  }
-
-  const nextSlide = () => {
-    setSlide((s) => (s + 1) % FEATURE_SLIDES.length)
-  }
-
-  const activeSlide = FEATURE_SLIDES[slide]
+  const activeSlide = FEATURE_SLIDES[0]
   const inputClass =
     'w-full rounded-[10px] border border-ink/15 bg-paper px-3.5 py-2.5 text-[0.92rem] text-ink outline-none transition placeholder:text-ink/35 focus:border-rust focus:ring-2 focus:ring-rust/20'
 
@@ -561,7 +550,7 @@ export default function LoginPage() {
       {/* Left Panel: Theme-aware (dark #000000 / light #FFFFFF) */}
       <section
         aria-label="Sign in form"
-        className="flex flex-col justify-between bg-paper px-6 py-5 sm:px-10 lg:h-dvh lg:overflow-hidden lg:px-12 lg:py-6"
+        className="flex flex-col justify-between bg-paper px-6 py-5 sm:px-10 lg:order-2 lg:h-dvh lg:overflow-hidden lg:px-12 lg:py-6"
       >
         <div className="flex shrink-0 items-center justify-between gap-3">
           <Logo className="origin-left scale-95" />
@@ -1126,7 +1115,7 @@ export default function LoginPage() {
       {/* Right Panel: PeakyBiller Green + Black POS Showcase */}
       <section
         aria-label="PeakyBiller POS highlights"
-        className="relative hidden h-dvh flex-col justify-between overflow-hidden bg-gradient-to-br from-[#031F11] via-[#063E22] to-[#007A3D] px-10 py-6 text-white lg:flex"
+        className="relative hidden h-dvh flex-col justify-between overflow-hidden bg-gradient-to-br from-[#031F11] via-[#063E22] to-[#007A3D] px-10 py-6 text-white lg:order-1 lg:flex"
       >
         {/* Soft curved translucent arc circles */}
         <div
@@ -1222,40 +1211,6 @@ export default function LoginPage() {
             {activeSlide.body}
           </p>
 
-          <div className="mt-3 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={prevSlide}
-              aria-label="Previous highlight"
-              className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-white/25 text-white/85 transition-colors hover:border-[#00E06E] hover:bg-white/10 hover:text-[#00E06E]"
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-            </button>
-
-            <div className="flex items-center gap-2">
-              {FEATURE_SLIDES.map((item, i) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={() => setSlide(i)}
-                  aria-label={`Show slide ${i + 1}: ${item.title}`}
-                  aria-pressed={i === slide}
-                  className={`h-2 cursor-pointer rounded-full transition-all ${
-                    i === slide ? 'w-6 bg-[#00E06E]' : 'w-2 bg-white/35 hover:bg-white/60'
-                  }`}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={nextSlide}
-              aria-label="Next highlight"
-              className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-white/25 text-white/85 transition-colors hover:border-[#00E06E] hover:bg-white/10 hover:text-[#00E06E]"
-            >
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-          </div>
         </div>
       </section>
     </main>

@@ -4,11 +4,11 @@ import { platformCards, stats } from '../../data/content'
 export default function ScaleStats() {
   return (
     <section className="border-b border-ink/15 bg-paper-2/50">
-      <div className="shell py-12 sm:py-16">
+      <div className="scale-div-1 shell py-8 sm:py-11">
         {/* Numbers */}
         <Reveal className="grid gap-8 sm:grid-cols-3 sm:gap-6">
           {stats.map((stat, i) => (
-            <div key={stat.value} className={`stat-block ${i > 0 ? 'sm:border-l sm:border-ink/15 sm:pl-6' : ''}`}>
+            <div key={stat.value} className={`scale-div-2 stat-block ${i > 0 ? 'sm:border-l sm:border-ink/15 sm:pl-6' : ''}`}>
               <p className="num font-display text-[2.5rem] leading-none text-ink sm:text-[2.9rem]">
                 {stat.value}
               </p>
@@ -22,8 +22,8 @@ export default function ScaleStats() {
         {/* Platform facts as one line of arguments */}
         <Reveal delay={80} className="mt-10 grid gap-5 border-t border-ink/15 pt-7 sm:grid-cols-2 lg:grid-cols-4">
           {platformCards.map((card) => (
-            <div key={card.title} className="platform-fact-card">
-              <div className="platform-fact-body">
+            <div key={card.title} className="scale-div-3 platform-fact-card">
+              <div className="scale-div-4 platform-fact-body">
                 <p className="text-[0.88rem] font-semibold text-ink">{card.title}</p>
                 <p className="mt-1 text-[0.8rem] leading-relaxed text-ink/55">{card.body}</p>
               </div>

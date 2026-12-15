@@ -1,7 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Loader from './components/ui/Loader'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -17,8 +14,7 @@ import {
   scrollToElementSmooth,
   scrollToTopSmooth,
 } from './routes/router'
-
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
+import { destroyLenis, getLenis, initLenis } from './routes/smoothScroll'
 
 const STATIC_EXT_RE = /\.[a-z0-9]+$/i
 
@@ -42,36 +38,25 @@ export default function App() {
   const isLogin = route === ROUTES.LOGIN
   const isContact = route === ROUTES.CONTACT
 
-  // Initialize GSAP ScrollSmoother on scrollable routes (disabled on /login and reduced motion)
+  // Initialize Lenis smooth scroll on scrollable routes (disabled on /login and reduced motion)
   useEffect(() => {
     if (isLogin) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    document.documentElement.classList.add('has-scroll-smoother')
-    const smoother = ScrollSmoother.create({
-      wrapper: '#smooth-wrapper',
-      content: '#smooth-content',
-      smooth: 1.2,
-      smoothTouch: 0.1,
-      effects: true,
-    })
-
-    const onRefresh = () => ScrollTrigger.refresh()
-    window.addEventListener('load', onRefresh)
-    document.fonts?.ready?.then(onRefresh).catch(() => {})
+    document.documentElement.classList.add('has-lenis')
+    initLenis()
 
     return () => {
-      window.removeEventListener('load', onRefresh)
-      smoother.kill()
-      document.documentElement.classList.remove('has-scroll-smoother')
+      destroyLenis()
+      document.documentElement.classList.remove('has-lenis')
     }
   }, [isLogin])
 
-  // Refresh ScrollTrigger height measurements when switching between non-login routes
+  // Re-measure page height after a route change.
   useEffect(() => {
     if (isLogin) return undefined
     const raf = requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
+      getLenis()?.resize()
     })
     return () => cancelAnimationFrame(raf)
   }, [route, isLogin])
@@ -281,17 +266,15 @@ export default function App() {
       {isLogin ? (
         <LoginPage />
       ) : (
-        <div id="smooth-wrapper" className="smooth-scroll-wrapper">
-          <div id="smooth-content" className="smooth-scroll-content pt-16">
-            {isPricing ? (
-              <PricingPage />
-            ) : isContact ? (
-              <ContactPage />
-            ) : (
-              <HomePage />
-            )}
-            <Footer />
-          </div>
+        <div className="smooth-content">
+          {isPricing ? (
+            <PricingPage />
+          ) : isContact ? (
+            <ContactPage />
+          ) : (
+            <HomePage />
+          )}
+          <Footer />
         </div>
       )}
     </div>

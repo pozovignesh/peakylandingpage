@@ -7,26 +7,12 @@ const [featured, ...rest] = posts
 export default function Blog() {
   return (
     <section id="company" className="section border-b border-ink/15 bg-paper-2/50">
-      <div className="shell">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="num font-display text-[0.95rem] leading-none text-rust">06</span>
-            <span className="h-px w-8 bg-ink/20" />
-            <p className="label !text-ink/45">Inside PeakyBiller</p>
-          </div>
-          <a
-            href="#company"
-            className="border-b border-ink/30 pb-0.5 text-[0.82rem] font-medium text-ink/60 transition-colors hover:border-rust hover:text-ink"
-          >
-            View all posts
-          </a>
-        </div>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <div className="blog-div-1 shell">
+        <div className="blog-div-2 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           {/* Featured post */}
           <Reveal>
             <a href="#company" className="group block">
-              <div className="flex items-center gap-3">
+              <div className="blog-div-3 flex items-center gap-3">
                 <span className="tag !border-rust/40 !text-rust">{featured.tag}</span>
                 <span className="text-[0.72rem] text-ink/40">{featured.date}</span>
               </div>

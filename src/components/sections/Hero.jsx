@@ -1,19 +1,53 @@
+import { Headphones, IndianRupee, MousePointerClick, Sparkles } from 'lucide-react'
 import Button from '../ui/Button'
-import PosSalesMock from '../pos/PosSalesMock'
 import { heroCards, platforms } from '../../data/content'
+
+const bentoCards = [
+  {
+    key: 'innovation',
+    icon: Sparkles,
+    title: 'Continuous innovation',
+    body: 'New billing, GST and UPI updates ship every month. Your counter gets better without a reinstall.',
+    span: 'lg:col-span-2',
+    tall: true,
+  },
+  {
+    key: 'pricing',
+    icon: IndianRupee,
+    title: 'Pricing',
+    body: 'One simple plan per counter. No per-bill charge, no hidden setup fee.',
+    span: 'lg:col-span-1',
+    tall: false,
+  },
+  {
+    key: 'simplicity',
+    icon: MousePointerClick,
+    title: 'Simplicity',
+    body: 'A cashier learns it in ten minutes. Big buttons, quick keys and clear screens.',
+    span: 'lg:col-span-1',
+    tall: false,
+  },
+  {
+    key: 'support',
+    icon: Headphones,
+    title: '24x7 support',
+    body: 'Real people on call and WhatsApp. Most questions close in the first reply, even on a festival rush day.',
+    span: 'lg:col-span-2',
+    tall: true,
+  },
+]
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pb-12 pt-7 sm:pb-16 sm:pt-10">
-      <div
-        aria-hidden="true"
-        className="hero-ambient-glow pointer-events-none absolute left-1/2 top-6 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-rust/[0.18] blur-3xl"
-      />
-      <div className="shell relative">
+    <section id="top" className="relative overflow-hidden pb-8 pt-7 sm:pb-12 sm:pt-10">
+      <div className="hero-div-1 shell relative">
         {/* Copy */}
-        <div className="animate-fade-up mx-auto max-w-3xl text-center">
+        <div className="hero-div-2 animate-fade-up mx-auto max-w-3xl text-center">
           <h1 className="mt-[4rem] text-[2.6rem] leading-[1] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4.2rem]">
-            Billing that keeps up with <span className="text-rust">your counter</span>.
+            By order of the PeakyBiller:
+            <span className="hero-shine block text-[0.82em] tracking-[-0.02em] text-rust capitalize">
+              Fast bills, every time.
+            </span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-lg text-[0.98rem] leading-relaxed text-ink/65">
@@ -22,7 +56,7 @@ export default function Hero() {
             trust.
           </p>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-2.5">
+          <div className="hero-div-3 mt-7 flex flex-wrap justify-center gap-2.5">
             <Button href="/pricing" variant="primary" className="!px-5">
               Start free for 14 days
             </Button>
@@ -41,7 +75,6 @@ export default function Hero() {
                 key={item.name}
                 className="inline-flex items-center gap-1.5 rounded-full border border-rust/25 bg-rust/[0.06] px-2.5 py-1 text-[0.72rem] font-medium text-ink/75"
               >
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-rust" />
                 {item.name}
               </li>
             ))}
@@ -49,11 +82,11 @@ export default function Hero() {
         </div>
 
         {/* Three quick notes */}
-        <div className="animate-fade-up delay-3 mt-10 grid gap-px border-t border-rust/25 pt-0 sm:grid-cols-3">
+        <div className="hero-div-4 animate-fade-up delay-3 mt-10 grid gap-px border-t border-rust/25 pt-0 sm:grid-cols-3">
           {heroCards.map((card, i) => (
             <div
               key={card.title}
-              className="py-5 sm:border-l sm:border-rust/20 sm:px-6 sm:first:border-l-0 sm:first:pl-0"
+              className="hero-div-5 py-5 sm:border-l sm:border-rust/20 sm:px-6 sm:first:border-l-0 sm:first:pl-0"
             >
               <p className="font-display text-[1.25rem] leading-tight text-ink">{card.title}</p>
               <p className="mt-1.5 text-[0.85rem] leading-relaxed text-ink/55">{card.body}</p>
@@ -61,58 +94,58 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Counter screen — straight panel with notes in a strip below */}
-        <div className="animate-fade-up delay-2 relative mt-12 sm:mt-14">
-          <div
-            aria-hidden="true"
-            className="counter-ambient-glow pointer-events-none absolute -inset-x-8 top-12 h-80 rounded-full bg-rust/[0.18] blur-3xl"
-          />
-          <div className="relative flex flex-wrap items-end justify-between gap-3">
-            <div className="counter-head">
-              <p className="label !text-rust">Counter screen</p>
-              <p className="mt-1.5 font-display text-[1.15rem] leading-tight text-ink">
-                Today's sales, stock and payments in one view.
-              </p>
-            </div>
-            <p className="num text-[0.7rem] text-ink/40">Kaapi Kadaai · Counter 2 · 6:42 pm</p>
+        {/* Why counters pick PeakyBiller — bento grid */}
+        <div className="hero-div-6 bento-dark animate-fade-up delay-2 mt-16 px-5 py-10 sm:mt-20 sm:px-10 sm:py-14">
+          <div className="hero-div-7 mx-auto max-w-2xl text-center">
+            <span className="hero-bento-1 inline-flex items-center rounded-full border border-rust/40 bg-rust/[0.08] px-3.5 py-1 text-[0.66rem] font-medium tracking-[0.14em] text-rust uppercase">
+              Why counters love PeakyBiller
+            </span>
+            <h2 className="hero-bento-2 mt-4 text-[2rem] leading-[1.05] text-ink sm:text-[2.6rem]">
+              Simple to start. Strong enough for every counter.
+            </h2>
+            <p className="hero-bento-3 mx-auto mt-3 max-w-xl text-[0.92rem] leading-relaxed text-ink/55">
+              Built with shop owners, cashiers and accountants. Every screen is made for speed, clarity
+              and a busy day.
+            </p>
           </div>
 
-          <div className="window relative mt-4 shadow-[0_30px_80px_-40px_rgba(0,0,0,.7)]">
-            <div className="flex items-center justify-between border-b border-rust/30 bg-rust/[0.08] px-4 py-2.5">
-              <div className="counter-live-status flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-rust shadow-[0_0_10px_var(--accent-glow)]"
-                />
-                <span className="num text-[0.66rem] font-semibold tracking-[0.14em] text-rust">
-                  LIVE · COUNTER 2
-                </span>
-              </div>
-              <span className="num hidden text-[0.66rem] text-ink/45 sm:block">
-                47 bills today · UPI synced
-              </span>
-            </div>
-            <PosSalesMock />
-            <div className="grid gap-px border-t border-ink/12 bg-ink/10 sm:grid-cols-3">
-              <div className="counter-note bg-paper-2 px-4 py-3">
-                <p className="num text-[0.72rem] leading-relaxed text-ink/70">
-                  “This is the screen my cashier sees. Nothing else.”
-                </p>
-                <p className="num mt-1.5 text-[0.62rem] text-ink/40">— Meena, owner</p>
-              </div>
-              <div className="counter-note bg-paper-2 px-4 py-3">
-                <p className="label !text-[0.52rem]">Today's collection</p>
-                <p className="num font-display mt-1.5 text-[1.3rem] leading-none text-ink">
-                  ₹1,84,250
-                </p>
-                <p className="num mt-1 text-[0.66rem] font-semibold text-rust">+18% vs last week</p>
-              </div>
-              <div className="counter-note bg-paper-2 px-4 py-3">
-                <p className="label !text-[0.52rem]">Bills in the last hour</p>
-                <p className="num font-display mt-1.5 text-[1.3rem] leading-none text-ink">12</p>
-                <p className="num mt-1 text-[0.66rem] text-ink/45">Avg. 3.1s per bill</p>
-              </div>
-            </div>
+          <div className="hero-div-8 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {bentoCards.map((card, i) => {
+              const Icon = card.icon
+              return (
+                <div
+                  key={card.key}
+                  className={`hero-div-9 bento-card group relative flex flex-col justify-between overflow-hidden rounded-[16px] border border-white/10 p-6 transition-all duration-300 hover:border-rust/45 sm:p-7 ${card.span} ${
+                    card.tall
+                      ? 'min-h-[16rem] bg-gradient-to-br from-rust/[0.14] via-[#0c0f0d] to-black'
+                      : 'min-h-[14rem] bg-[#0c0f0d]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="hero-bento-4 pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-rust/10 blur-2xl transition-opacity duration-300 group-hover:opacity-100 sm:opacity-0"
+                  />
+
+                  <div className="hero-div-10 relative flex items-start justify-between gap-3">
+                    <span className="hero-bento-5 grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-rust/35 bg-rust/[0.1] text-rust">
+                      <Icon size={19} aria-hidden="true" />
+                    </span>
+                    <span className="hero-bento-6 num text-[0.72rem] font-medium tracking-[0.18em] text-white/30">
+                      0{i + 1}
+                    </span>
+                  </div>
+
+                  <div className="hero-div-11 relative mt-8">
+                    <h3 className="hero-bento-7 font-display text-[1.4rem] leading-tight text-white sm:text-[1.55rem]">
+                      {card.title}
+                    </h3>
+                    <p className="hero-bento-8 mt-2.5 max-w-md text-[0.88rem] leading-relaxed text-white/55">
+                      {card.body}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
 
