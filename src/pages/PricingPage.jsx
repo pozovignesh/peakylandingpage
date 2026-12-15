@@ -1,11 +1,60 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Flame } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Reveal from '../components/ui/Reveal'
 import { pricingPlans, pricingNotes } from '../data/content'
+import { apiGet } from '../lib/api'
+
+function formatInr(amount) {
+  const n = Number(amount) || 0
+  return `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
+}
+
+function mapBackendPlan(plan, index, total) {
+  const features = []
+  if (plan.maxCashierUsers) features.push(`Up to ${plan.maxCashierUsers} cashier user${plan.maxCashierUsers === 1 ? '' : 's'}`)
+  if (plan.maxProducts) features.push(`Up to ${plan.maxProducts.toLocaleString('en-IN')} products`)
+  if (plan.enableGst) features.push('GST invoices and tax reports')
+  if (plan.enableOfflinePos) features.push('Offline billing with auto sync')
+  if (plan.enablePrinterCustomization) features.push('58mm & 80mm thermal printer setup')
+
+  const isFree = Number(plan.monthlyPrice || 0) === 0 && Number(plan.yearlyPrice || 0) === 0
+  return {
+    name: plan.planName,
+    body: plan.description || 'Complete billing, GST and offline counter setup.',
+    monthlyPrice: formatInr(plan.monthlyPrice),
+    yearlyPrice: formatInr(plan.yearlyPrice),
+    period: isFree ? `${plan.trialDurationDays || 14}-day free trial` : 'per month, per store',
+    features,
+    cta: isFree ? 'Start free trial' : 'Get started',
+    href: '/login',
+    highlight: index === Math.floor(total / 2),
+  }
+}
 
 export default function PricingPage() {
   const [yearly, setYearly] = useState(false)
+  const [plans, setPlans] = useState(pricingPlans)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    apiGet('/public/plans', controller.signal)
+      .then((res) => {
+        const raw = Array.isArray(res.data) ? res.data : []
+        const curated = raw
+          .filter(
+            (p) =>
+              p?.isActive !== false &&
+              !(String(p?.planCode || '').startsWith('ENT_') && p?.description === 'Custom test plan'),
+          )
+          .sort((a, b) => (a.displayOrder ?? 99) - (b.displayOrder ?? 99))
+        if (curated.length >= 2) {
+          setPlans(curated.map((p, idx) => mapBackendPlan(p, idx, curated.length)))
+        }
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
 
   return (
     <main id="main" className="main-content">
@@ -58,8 +107,10 @@ export default function PricingPage() {
       <section className="section border-b border-ink/15">
         <div className="shell">
           <div className="grid gap-6 lg:grid-cols-3">
-            {pricingPlans.map((plan) => {
+            {plans.map((plan) => {
               const featured = plan.highlight
+              const displayPrice = yearly ? (plan.yearlyPrice || plan.price) : (plan.monthlyPrice || plan.price)
+              const ctaHref = plan.href || (String(plan.cta || '').toLowerCase().includes('sales') ? '/contact' : '/login')
               return (
                 <Reveal
                   key={plan.name}
@@ -84,7 +135,7 @@ export default function PricingPage() {
 
                   <div className="mt-6 flex items-baseline gap-1.5">
                     <span className="num font-display text-[2.6rem] leading-none text-ink">
-                      {plan.price}
+                      {displayPrice}
                     </span>
                     <span className="text-[0.78rem] text-ink/45">
                       {yearly ? 'billed yearly' : plan.period}
@@ -92,7 +143,7 @@ export default function PricingPage() {
                   </div>
 
                   <Button
-                    href="#demo"
+                    href={ctaHref}
                     variant={featured ? 'primary' : 'ghost'}
                     className={`mt-6 w-full !py-2.5 !text-[0.85rem] ${
                       featured ? '' : 'border border-ink/20'
@@ -143,7 +194,7 @@ export default function PricingPage() {
               Start a free trial. No card required.
             </p>
             <div className="mt-6 flex justify-center">
-              <Button href="#demo" variant="primary" className="!px-6 !py-3 !text-[0.85rem]">
+              <Button href="/login" variant="primary" className="!px-6 !py-3 !text-[0.85rem]">
                 Start free
               </Button>
             </div>

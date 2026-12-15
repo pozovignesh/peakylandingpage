@@ -12,11 +12,7 @@ import {
   Mail,
 } from 'lucide-react'
 import Logo from '../components/ui/Logo'
-
-const rawApiBase = (
-  import.meta.env.VITE_API_BASE_URL || 'https://litepos.onrender.com/api/v1'
-).replace(/\/+$/, '')
-const API_BASE = rawApiBase.endsWith('/api/v1') ? rawApiBase : `${rawApiBase}/api/v1`
+import { apiPost, POS_APP_URL } from '../lib/api'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DEFAULT_OTP_LENGTH = 6
@@ -56,28 +52,6 @@ function persistAccessToken(token, remember) {
   } catch {
     /* ignore storage restrictions */
   }
-}
-
-async function apiPost(path, payload, signal) {
-  const res = await fetch(`${API_BASE}${path}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(payload),
-    signal,
-  })
-  const raw = await res.json().catch(() => ({}))
-  const success = raw.success ?? raw.Success
-  const message = raw.message ?? raw.Message
-  const data = raw.data ?? raw.Data
-  if (!res.ok || success === false) {
-    const err = new Error(message || 'Request failed. Please try again.')
-    err.data = data
-    throw err
-  }
-  return { success, message, data }
 }
 
 function DigitCodeInput({
@@ -1114,9 +1088,21 @@ export default function LoginPage() {
                 {message ? <p className="mt-1 text-rust">{message}</p> : null}
               </div>
               <div className="flex flex-wrap gap-2.5 pt-1">
+                {POS_APP_URL ? (
+                  <a
+                    href={POS_APP_URL}
+                    className="btn btn--primary flex-1 !rounded-[10px] !py-2.5 text-center !text-[0.86rem] !font-semibold"
+                  >
+                    Open POS Dashboard
+                  </a>
+                ) : null}
                 <a
                   href="/"
-                  className="btn btn--primary flex-1 !rounded-[10px] !py-2.5 text-center !text-[0.86rem] !font-semibold"
+                  className={`${
+                    POS_APP_URL
+                      ? 'cursor-pointer rounded-[10px] border border-ink/15 bg-paper px-4 py-2.5 text-[0.86rem] font-medium text-ink transition-colors hover:border-rust'
+                      : 'btn btn--primary flex-1 !rounded-[10px] !py-2.5 text-center !text-[0.86rem] !font-semibold'
+                  }`}
                 >
                   Go to home
                 </a>

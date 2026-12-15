@@ -82,7 +82,7 @@ export default function Pricing() {
                       </p>
                       <p className="mt-1.5 text-[0.72rem] leading-snug text-ink/45">{plan.period}</p>
                       <Button
-                        href="#demo"
+                        href={String(plan.cta || '').toLowerCase().includes('sales') ? '/contact' : '/login'}
                         variant={featured ? 'primary' : 'ghost'}
                         className="mt-4 w-full !py-2.5 !text-[0.82rem]"
                       >

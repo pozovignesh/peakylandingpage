@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import { apiPost } from '../lib/api'
 
-const _m = ['pozo.vignesh', 'gmail.com'].join('@')
-const ENDPOINT = `https://formsubmit.co/ajax/${_m}`
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -21,35 +21,41 @@ export default function ContactPage() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    const fullName = `${form.firstName} ${form.lastName}`.trim()
+    const cleanEmail = form.email.trim()
+    const cleanPhone = form.mobile.trim()
+    if (!fullName) {
+      setStatus('error')
+      setMessage('Enter your first and last name.')
+      return
+    }
+    if (!EMAIL_RE.test(cleanEmail)) {
+      setStatus('error')
+      setMessage('Enter a valid email address.')
+      return
+    }
+    if (cleanPhone.replace(/\D/g, '').length < 8) {
+      setStatus('error')
+      setMessage('Enter a valid mobile number.')
+      return
+    }
+
     setStatus('loading')
     setMessage('')
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: 'PeakyBiller enquiry',
-          'First name': form.firstName,
-          'Last name': form.lastName,
-          Mobile: form.mobile,
-          Email: form.email,
-          Comment: form.comment || '-',
-        }),
+      const res = await apiPost('/public/contact', {
+        name: fullName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        subject: 'PeakyBiller Landing Enquiry',
+        message: form.comment.trim() || 'Callback requested from PeakyBiller website.',
       })
-      const data = await res.json()
-      if (data.success === 'true' || data.success === true) {
-        setStatus('success')
-        setMessage('Thanks. Your enquiry has been sent to our team.')
-        setForm({ firstName: '', lastName: '', mobile: '', email: '', comment: '' })
-      } else {
-        throw new Error(data.message || 'send failed')
-      }
-    } catch {
+      setStatus('success')
+      setMessage(res.message || 'Thanks. Your enquiry has been sent to our team.')
+      setForm({ firstName: '', lastName: '', mobile: '', email: '', comment: '' })
+    } catch (err) {
       setStatus('error')
-      setMessage('Could not send right now. Please try again later.')
+      setMessage(err?.message || 'Could not send right now. Please try again later.')
     }
   }
 
