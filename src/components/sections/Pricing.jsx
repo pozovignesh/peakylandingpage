@@ -1,9 +1,11 @@
-import { Check } from 'lucide-react'
+import { Check, Loader2 } from 'lucide-react'
 import Button from '../ui/Button'
 import Reveal from '../ui/Reveal'
-import { pricingPlans, pricingNotes } from '../../data/content'
+import { pricingNotes } from '../../data/content'
+import { usePublicPlans } from '../../lib/plans'
 
 export default function Pricing() {
+  const { plans, loading } = usePublicPlans()
   return (
     <section id="pricing" className="section border-b border-ink/15">
       <div className="pricing-div-1 shell">
@@ -37,7 +39,13 @@ export default function Pricing() {
 
           {/* Plan rows */}
           <div className="pricing-div-4 border-t border-ink/20">
-            {pricingPlans.map((plan, i) => {
+            {loading ? (
+              <div className="flex items-center gap-2 py-4 text-[0.8rem] text-ink/55">
+                <Loader2 size={14} className="animate-spin text-rust" aria-hidden="true" />
+                <span>Refreshing live plans…</span>
+              </div>
+            ) : null}
+            {plans.map((plan, i) => {
               const featured = plan.highlight
               return (
                 <Reveal
